@@ -6,7 +6,7 @@ import { activeBookingForSession } from '../domain/seatStatus.js';
 import { BOOKING } from '../domain/constants.js';
 import { PHASE1_AREAS } from '../data/areas.js';
 import { PHASE1_SEATS } from '../data/registry.js';
-import { extractHandoffToken, extractToken, newRequestId } from '../services/qrToken.js';
+import { SHARED_DEMO_QR_TOKEN, extractHandoffToken, extractToken, newRequestId } from '../services/qrToken.js';
 import { useSeatLabels } from '../hooks/useSeatLabels.js';
 import { formatDuration, formatTime } from '../domain/time.js';
 import { StudentGate } from '../components/booking/StudentGate.jsx';
@@ -43,7 +43,13 @@ export default function CheckIn() {
     const requestId = newRequestId();
     const res = await actions.checkIn({ requestId, ...payload });
     setBusy(false);
-    setResult(res);
+    // The published QR link is valid, but an old Supabase check_in function will
+    // return INVALID_TOKEN until the one-time shared-demo migration is installed.
+    // Never silently downgrade an invalid QR scan to manual check-in.
+    const displayRes = !res.ok && res.code === 'INVALID_TOKEN' && payload.token === SHARED_DEMO_QR_TOKEN
+      ? { ...res, message: 'This demo QR was read correctly, but Supabase has not enabled the shared-QR check-in function. The project owner must run the QR activation SQL in Supabase SQL Editor. This booking is still HELD; do not wait until its deadline.' }
+      : res;
+    setResult(displayRes);
     if (res.ok) pushToast({ tone: 'ok', title: res.code === 'WALK_IN_CHECKED_IN' ? 'Walk-in check-in accepted' : 'Checked in', body: res.message });
   };
 

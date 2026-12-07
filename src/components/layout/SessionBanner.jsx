@@ -1,21 +1,23 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { CalendarClock, LogOut, QrCode, Timer } from 'lucide-react';
+import { CalendarClock, LogOut, QrCode, Timer, Volume2 } from 'lucide-react';
 import { useDemo } from '../../hooks/useDemo.jsx';
 import { activeBookingForSession } from '../../domain/seatStatus.js';
 import { BOOKING } from '../../domain/constants.js';
 import { formatDuration, formatTime } from '../../domain/time.js';
-import { enableCheckinSound, playCheckinSound } from '../../services/checkinSound.js';
+import { enableCheckinSound, playCheckinSound, testCheckinSound } from '../../services/checkinSound.js';
 
 /**
- * Non-dismissible banner (report Section 5.2.1): seat ID, scheduled end, live countdown,
- * "Do not forget to check out", and direct actions. It has no close button by design.
+ * Banner uses the absolute backend booking timestamps. The sound is an optional
+ * foreground-only enhancement; booking, QR, reminders and check-in are unaffected if
+ * the browser declines audio. The Test alarm button produces actual PCM sound.
  */
 export function SessionBanner() {
   const { state, sessionId, now } = useDemo();
   const b = sessionId ? activeBookingForSession(state, sessionId) : null;
   const [soundEnabled, setSoundEnabled] = useState(false);
   const [soundError, setSoundError] = useState('');
+  const [soundMessage, setSoundMessage] = useState('');
   const soundedFor = useRef(null);
   const bookingId = b?.id;
   const bookingState = b?.state;
@@ -24,16 +26,41 @@ export function SessionBanner() {
   useEffect(() => {
     if (!soundEnabled || !bookingId || bookingState !== BOOKING.HELD ||
         now < checkinStart || soundedFor.current === bookingId) return;
-    if (playCheckinSound()) soundedFor.current = bookingId;
+    // Mark once before playing so a mobile autoplay rejection doesn't loop every second.
+    soundedFor.current = bookingId;
+    let active = true;
+    playCheckinSound().then((ok) => {
+      if (active && !ok) {
+        setSoundError('Automatic playback was blocked. Tap Test alarm and keep this tab open.');
+        setSoundMessage('');
+      }
+    });
+    return () => { active = false; };
   }, [soundEnabled, bookingId, bookingState, checkinStart, now]);
 
   const armCheckinSound = async () => {
+    setSoundError('');
+    setSoundMessage('');
     try {
       await enableCheckinSound();
       setSoundEnabled(true);
-      setSoundError('');
+      setSoundMessage('Alarm ready · did you hear it? Keep this tab open.');
+      // If check-in is already open, the tap itself is the reminder. Avoid doubling it.
+      if (b && b.state === BOOKING.HELD && now >= b.startAt) soundedFor.current = b.id;
     } catch {
-      setSoundError('Sound unavailable. Check browser volume and keep this page open.');
+      setSoundEnabled(false);
+      setSoundError('Audio was blocked. Turn up MEDIA volume, disconnect Bluetooth earbuds if needed, and tap Enable alarm again.');
+    }
+  };
+
+  const replayCheckinSound = async () => {
+    setSoundError('');
+    try {
+      await testCheckinSound();
+      setSoundMessage('Real alarm sound played. If silent, check media volume or Bluetooth output.');
+    } catch {
+      setSoundError('Audio playback failed. Check phone media volume and browser site settings.');
+      setSoundMessage('');
     }
   };
 
@@ -49,15 +76,22 @@ export function SessionBanner() {
             <div>
               <div className="sb-title">Seat {b.seatId} is held · {b.id}</div>
               <div className="sb-sub">
-                {beforeStart ? `Check-in opens ${formatTime(b.startAt)} · ` : ''}Check in at the seat before {formatTime(b.graceDeadline)} or the booking expires.
+                {beforeStart ? `Check-in opens ${formatTime(b.startAt)} · ` : ''}Check in before {formatTime(b.graceDeadline)} or the booking expires.
               </div>
             </div>
           </div>
           <span className="sb-count" aria-label="Time left to check in">{formatDuration(Math.max(0, b.graceDeadline - now))}</span>
-          <button type="button" className="btn btn-light btn-sm" onClick={armCheckinSound} disabled={soundEnabled} title="Audible reminder works while this page is open, after you enable it">
-            {soundEnabled ? 'Sound on' : 'Enable sound'}
-          </button>
-          {soundError && <span role="status" className="small">{soundError}</span>}
+          {!soundEnabled ? (
+            <button type="button" className="btn btn-light btn-sm" onClick={armCheckinSound} title="Tap to hear the actual alarm now and arm the check-in reminder">
+              <Volume2 aria-hidden="true" />Enable alarm + test
+            </button>
+          ) : (
+            <button type="button" className="btn btn-light btn-sm" onClick={replayCheckinSound} title="Immediately replay the actual alarm through your device speaker">
+              <Volume2 aria-hidden="true" />Test alarm
+            </button>
+          )}
+          {soundError && <span role="alert" className="small">{soundError}</span>}
+          {soundMessage && <span role="status" className="small">{soundMessage}</span>}
           <Link className="btn btn-accent btn-sm" to="/check-in"><QrCode aria-hidden="true" />Check in</Link>
           <Link className="btn btn-light btn-sm" to="/my-booking">My booking</Link>
         </div>

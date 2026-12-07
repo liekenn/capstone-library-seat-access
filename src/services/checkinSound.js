@@ -1,40 +1,84 @@
-/** Optional audible check-in reminder for an open browser tab.
- * Requires a direct user gesture to arm Web Audio; not push notifications.
+/**
+ * Real recorded-asset sound playback for a foreground academic demo.
+ * We deliberately use HTMLAudioElement instead of a silent browser notification:
+ * Android Chrome can play media after a tap; autoplay in the background is NOT guaranteed.
+ * Audio amplitude is bounded in the WAV asset, and the final output volume is controlled by
+ * the phone's OS/headphones. No background/locked-phone sound promise.
  */
-let audioContext = null;
+const ALERT_FILE = `${import.meta.env.BASE_URL}sounds/checkin-alert.wav`;
+let audio = null;
+let enabled = false;
+let lastError = '';
 
-export function playCheckinSound() {
-  if (!audioContext || audioContext.state !== 'running') return false;
+function mediaElement() {
+  if (!audio) {
+    if (typeof Audio === 'undefined') throw new Error('This browser does not support audio playback');
+    audio = new Audio(ALERT_FILE);
+    audio.preload = 'auto';
+    audio.volume = 1;
+  }
+  return audio;
+}
+
+function buzz() {
   try {
-    const t = audioContext.currentTime;
-    for (let i = 0; i < 3; i += 1) {
-      const osc = audioContext.createOscillator();
-      const gain = audioContext.createGain();
-      osc.type = 'sine';
-      osc.frequency.value = i === 1 ? 880 : 740;
-      const start = t + i * 0.22;
-      gain.gain.setValueAtTime(0.0001, start);
-      gain.gain.exponentialRampToValueAtTime(0.13, start + 0.02);
-      gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.19);
-      osc.connect(gain);
-      gain.connect(audioContext.destination);
-      osc.start(start);
-      osc.stop(start + 0.2);
+    if (typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') {
+      navigator.vibrate([180, 90, 180, 90, 270]);
     }
-    return true;
   } catch {
+    // Vibration is optional and unsupported on many devices.
+  }
+}
+
+/** Always called directly by a click / tap. The tap is also the immediate sound test. */
+export async function enableCheckinSound() {
+  const el = mediaElement();
+  el.pause();
+  el.currentTime = 0;
+  // IMPORTANT: call play() synchronously within the user gesture, before the first await.
+  const started = el.play();
+  if (!started || typeof started.then !== 'function') {
+    enabled = true;
+    lastError = '';
+    buzz();
+    return true;
+  }
+  try {
+    await started;
+    enabled = true;
+    lastError = '';
+    buzz();
+    return true;
+  } catch (err) {
+    enabled = false;
+    lastError = err?.message || 'Phone blocked audio playback';
+    // eslint-disable-next-line preserve-caught-error
+    throw new Error(`Audio blocked: ${lastError}`);
+  }
+}
+
+/** Replay test. Must be invoked by a user gesture. */
+export async function testCheckinSound() {
+  return enableCheckinSound();
+}
+
+/** Attempt foreground automatic play at the reserved start time. */
+export async function playCheckinSound() {
+  if (!enabled) return false;
+  try {
+    const el = mediaElement();
+    el.pause();
+    el.currentTime = 0;
+    await el.play();
+    buzz();
+    lastError = '';
+    return true;
+  } catch (err) {
+    lastError = err?.message || 'Autoplay blocked by phone';
     return false;
   }
 }
 
-export async function enableCheckinSound() {
-  if (typeof window === 'undefined') throw new Error('Browser audio unavailable');
-  const AudioConstructor = window.AudioContext || window.webkitAudioContext;
-  if (!AudioConstructor) throw new Error('Audio not supported on this browser');
-  if (!audioContext || audioContext.state === 'closed') {
-    audioContext = new AudioConstructor();
-  }
-  await audioContext.resume();
-  if (audioContext.state !== 'running') throw new Error('Sound blocked by browser');
-  playCheckinSound(); // a short user-initiated test sound
+export function soundStatus() {
+  return { enabled, lastError };
 }
