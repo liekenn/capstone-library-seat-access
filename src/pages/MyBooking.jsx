@@ -56,7 +56,7 @@ export default function MyBooking() {
                   <dt>Reserved start</dt><dd>{formatDateTime(mine.startAt)}</dd>
                   <dt>Check in before</dt><dd style={{ color: 'var(--danger-700)' }}>{formatTime(mine.graceDeadline)} WIB · {formatDuration(Math.max(0, mine.graceDeadline - now))} left</dd>
                 </dl>
-                {now < mine.startAt && <Notice tone="info">{state.demoPractice ? "Practice Mode: scan the shared QR within 30 seconds after reserving, regardless of your chosen start time." : `The check-in window opens at ${formatTime(mine.startAt)}. Booking early does not start the 15-minute clock.`}</Notice>}
+                {now < mine.startAt && <Notice tone="info">{state.demoPractice ? "Practice Mode: early check-in is allowed. The deadline is 15 minutes after your reserved start." : `The check-in window opens at ${formatTime(mine.startAt)}. Booking early does not start the 15-minute clock.`}</Notice>}
                 <div className="row">
                   <Link to="/check-in" className="btn btn-primary btn-lg"><QrCode aria-hidden="true" />Check in at seat</Link>
                   <Link to={`/seat/${mine.seatId}`} className="btn btn-outline btn-lg">Seat detail</Link>
