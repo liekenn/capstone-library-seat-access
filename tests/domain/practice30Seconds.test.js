@@ -11,26 +11,27 @@ function ready(practice) {
   state.seats[seat] = { status: 'AVAILABLE', verifiedAt: now, evidence: 'SIMULATED_FIXTURE' };
   return state;
 }
-describe('30-second check-in expiry in academic Practice Mode only', () => {
-  it('starts the 30 seconds at reservation creation, even for a future selected HH:mm', () => {
+describe('15-minute arrival grace in Practice Mode and normal mode', () => {
+  it('sets the deadline 15 minutes after a future reserved start', () => {
     const state = ready(true);
-    const held = reserve(state, { sessionId: state.students.A.sessionId, seatId: seat, startAt: now + 8 * 60 * 60_000 }, now);
+    const held = reserve(state, { sessionId: state.students.A.sessionId, seatId: seat, startAt: now + 20 * 60_000 }, now);
     expect(held.ok).toBe(true);
-    expect(held.booking.graceDeadline - held.booking.createdAt).toBe(30_000);
-    expect(held.booking.graceDeadline).toBeLessThan(held.booking.startAt);
-    const after = tick(held.state, now + 30_001);
+    expect(held.booking.graceDeadline - held.booking.startAt).toBe(15 * 60_000);
+    expect(held.booking.graceDeadline - held.booking.createdAt).toBe(35 * 60_000);
+    expect(tick(held.state, held.booking.graceDeadline - 1).state.bookings[0].state).toBe(BOOKING.HELD);
+    const after = tick(held.state, held.booking.graceDeadline + 1);
     expect(after.state.bookings[0].state).toBe(BOOKING.EXPIRED);
     expect(after.state.seats[seat].status).toBe('UNKNOWN');
   });
-  it('allows the owner to check in before 30 seconds but refuses a later attempt', () => {
+  it('allows early owner check-in but refuses an attempt after the 15-minute grace', () => {
     const state = ready(true);
-    const held = reserve(state, { sessionId: state.students.A.sessionId, seatId: seat, startAt: now + 8 * 60 * 60_000 }, now);
+    const held = reserve(state, { sessionId: state.students.A.sessionId, seatId: seat, startAt: now + 20 * 60_000 }, now);
     expect(held.ok).toBe(true);
-    const ok = checkIn(held.state, { sessionId: state.students.A.sessionId, token: SHARED_DEMO_QR_TOKEN, method: 'QR_CAMERA', requestId: '30s-good' }, now + 10_000);
+    const ok = checkIn(held.state, { sessionId: state.students.A.sessionId, token: SHARED_DEMO_QR_TOKEN, method: 'QR_CAMERA', requestId: 'grace-good' }, now + 10_000);
     expect(ok.ok).toBe(true);
     expect(ok.booking.state).toBe(BOOKING.CHECKED_IN);
-    expect(tick(ok.state, now + 31_000).state.bookings[0].state).toBe(BOOKING.CHECKED_IN);
-    const late = checkIn(held.state, { sessionId: state.students.A.sessionId, token: SHARED_DEMO_QR_TOKEN, method: 'QR_CAMERA', requestId: '30s-late' }, now + 31_000);
+    expect(tick(ok.state, held.booking.graceDeadline + 1).state.bookings[0].state).toBe(BOOKING.CHECKED_IN);
+    const late = checkIn(held.state, { sessionId: state.students.A.sessionId, token: SHARED_DEMO_QR_TOKEN, method: 'QR_CAMERA', requestId: 'grace-late' }, held.booking.graceDeadline + 1);
     expect(late.ok).toBe(false);
     expect(late.code).toBe('GRACE_EXPIRED');
   });

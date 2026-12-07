@@ -4,7 +4,7 @@ import { BookingPill, StatusPill } from '../components/ui/StatusPill.jsx';
 import { PHYSICAL_ORDER } from '../domain/constants.js';
 const FLOW = [
   ['REQUESTED', 'You choose a verified available seat and a start time.'],
-  ['HELD', 'The seat is locked for you. Academic Practice Mode allows 30 seconds from booking; the report design proposes 15 minutes after the reserved start.'],
+  ['HELD', 'The seat is locked for you. The arrival grace ends 15 minutes after the reserved start.'],
   ['CHECKED_IN', 'You scanned the right label, as the right student, in time. Your session runs up to 3 hours.'],
   ['CHECKED_OUT', 'You checked out. The seat shows UNKNOWN until its physical state is verified.'],
 ];
@@ -55,7 +55,7 @@ export default function HowItWorks() {
           {[
             ['Right seat', 'The QR label holds an opaque token. It must resolve to the seat of your booking. A wrong seat is rejected and your hold stays.'],
             ['Right student', 'The booking must belong to your demo session. Another student scanning your seat is refused.'],
-            ['Right time', 'Practice Mode: check in within 30 seconds after reserving. Report design: check in from the reserved start through its 15-minute grace. Expired holds are refused.'],
+            ['Right time', 'Practice Mode allows early check-in. The deadline is 15 minutes after the reserved start. Expired holds are refused.'],
             ['Not replayed', 'Each check-in request can be used once. Re-sending the same request is rejected.'],
           ].map(([t, d]) => <div key={t} className="card card-pad-sm"><h3>{t}</h3><p className="small muted" style={{ margin: 0 }}>{d}</p></div>)}
         </div>
