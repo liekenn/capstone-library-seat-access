@@ -1,0 +1,44 @@
+{
+  "name": "capstone-library-seat-access",
+  "private": true,
+  "version": "2.0.0",
+  "description": "Student-facing controlled prototype of Concept 1 (QR-Based Seat Reservation) for the capstone project 'Library Seat Availability and User Access'. Academic demo only.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:report": "vitest run --reporter=default --reporter=json --outputFile=tests/results/vitest-results.json; node scripts/write-test-results.mjs",
+    "test:db": "vitest run tests/db",
+    "db:seed": "node scripts/generate-seed-sql.mjs && node scripts/build-setup-sql.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/fraunces": "^5.3.1",
+    "@fontsource-variable/plus-jakarta-sans": "^5.3.1",
+    "@supabase/supabase-js": "^2.120.0",
+    "lucide-react": "^1.88.0",
+    "qr-scanner": "^1.4.2",
+    "qrcode": "^1.5.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.7"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@testing-library/jest-dom": "^8.0.0",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.14",
+    "@vitejs/plugin-react": "^6.3.1",
+    "eslint": "^10.16.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-react-refresh": "^0.5.8",
+    "globals": "^17.15.0",
+    "jsdom": "^31.0.1",
+    "pg": "^8.23.1",
+    "vite": "^8.4.1",
+    "vitest": "^5.1.2"
+  }
+}
