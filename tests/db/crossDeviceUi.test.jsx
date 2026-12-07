@@ -60,7 +60,7 @@ describe.skipIf(!hasDb)('Cross-device journey through the UI (online adapter, lo
 
     // The database test clock starts at 10:00 WIB.
     // Explicitly select that time so QR check-in is valid immediately.
-    fireEvent.change(await L.q.findByLabelText('Start time', {}, T), {
+    fireEvent.change(await L.q.findByLabelText(/Start time/i, {}, T), {
       target: { value: '10:00' },
     });
 
