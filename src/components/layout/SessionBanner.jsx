@@ -1,9 +1,11 @@
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { CalendarClock, LogOut, QrCode, Timer } from 'lucide-react';
 import { useDemo } from '../../hooks/useDemo.jsx';
 import { activeBookingForSession } from '../../domain/seatStatus.js';
 import { BOOKING } from '../../domain/constants.js';
 import { formatDuration, formatTime } from '../../domain/time.js';
+import { enableCheckinSound, playCheckinSound } from '../../services/checkinSound.js';
 
 /**
  * Non-dismissible banner (report Section 5.2.1): seat ID, scheduled end, live countdown,
@@ -12,6 +14,29 @@ import { formatDuration, formatTime } from '../../domain/time.js';
 export function SessionBanner() {
   const { state, sessionId, now } = useDemo();
   const b = sessionId ? activeBookingForSession(state, sessionId) : null;
+  const [soundEnabled, setSoundEnabled] = useState(false);
+  const [soundError, setSoundError] = useState('');
+  const soundedFor = useRef(null);
+  const bookingId = b?.id;
+  const bookingState = b?.state;
+  const checkinStart = b?.startAt;
+
+  useEffect(() => {
+    if (!soundEnabled || !bookingId || bookingState !== BOOKING.HELD ||
+        now < checkinStart || soundedFor.current === bookingId) return;
+    if (playCheckinSound()) soundedFor.current = bookingId;
+  }, [soundEnabled, bookingId, bookingState, checkinStart, now]);
+
+  const armCheckinSound = async () => {
+    try {
+      await enableCheckinSound();
+      setSoundEnabled(true);
+      setSoundError('');
+    } catch {
+      setSoundError('Sound unavailable. Check browser volume and keep this page open.');
+    }
+  };
+
   if (!b) return null;
 
   if (b.state === BOOKING.HELD) {
@@ -29,6 +54,10 @@ export function SessionBanner() {
             </div>
           </div>
           <span className="sb-count" aria-label="Time left to check in">{formatDuration(Math.max(0, b.graceDeadline - now))}</span>
+          <button type="button" className="btn btn-light btn-sm" onClick={armCheckinSound} disabled={soundEnabled} title="Audible reminder works while this page is open, after you enable it">
+            {soundEnabled ? 'Sound on' : 'Enable sound'}
+          </button>
+          {soundError && <span role="status" className="small">{soundError}</span>}
           <Link className="btn btn-accent btn-sm" to="/check-in"><QrCode aria-hidden="true" />Check in</Link>
           <Link className="btn btn-light btn-sm" to="/my-booking">My booking</Link>
         </div>

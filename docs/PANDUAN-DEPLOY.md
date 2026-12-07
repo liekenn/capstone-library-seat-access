@@ -73,7 +73,7 @@ Kalau nama repository berbeda, base path otomatis mengikuti nama repo di workflo
 7. Tunjukkan **Report a Problem** dan status **Pending Staff Verification**.
 8. Di Demo Toolkit klik **Run all** untuk menjalankan skenario T01–T17 yang bisa dieksekusi.
 
-Untuk tes scan kamera sungguhan: buka **Demo QR labels** di laptop, lalu scan dengan kamera HP yang membuka website GitHub Pages.
+Untuk tes scan kamera: tampilkan file **`capstone-shared-demo-seat-qr.png`** dari paket patch pada layar laptop atau cetak, kemudian scan melalui kamera HP. QR demo ini satu untuk seluruh kategori Phase 1, bukan verifikasi lokasi kursi seperti dalam desain akhir.
 Dengan Supabase tersambung, ikuti `docs/CROSS-DEVICE-TESTING.md` (booking di laptop → QR handoff ungu → HP → scan QR kursi).
 
 ## 6. Sebelum dipublikasikan secara luas

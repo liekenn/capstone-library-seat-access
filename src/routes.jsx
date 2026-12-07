@@ -15,7 +15,6 @@ const About = lazy(() => import('./pages/About.jsx'));
 const Help = lazy(() => import('./pages/Help.jsx'));
 const SignIn = lazy(() => import('./pages/SignIn.jsx'));
 const DemoToolkit = lazy(() => import('./pages/DemoToolkit.jsx'));
-const DemoLabels = lazy(() => import('./pages/DemoLabels.jsx'));
 const HandoffRedeem = lazy(() => import('./pages/HandoffRedeem.jsx'));
 const NotFound = lazy(() => import('./pages/NotFound.jsx'));
 
@@ -39,7 +38,6 @@ export function AppRoutes() {
         <Route path="help" element={<Help />} />
         <Route path="sign-in" element={<SignIn />} />
         <Route path="demo" element={<DemoToolkit />} />
-        <Route path="demo/labels" element={<DemoLabels />} />
         <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>

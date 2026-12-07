@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { CircleCheck, CircleX, Clock, FlaskConical, Play, Printer, RefreshCw, RotateCcw, WifiOff } from 'lucide-react';
+import { CircleCheck, CircleX, Clock, FlaskConical, Play, RefreshCw, RotateCcw, WifiOff } from 'lucide-react';
 import { useDemo } from '../hooks/useDemo.jsx';
 import { SCENARIOS, runScenario } from '../domain/scenarios.js';
 import { formatAge, formatDateTime, isOpen, MINUTE, nextWeekdayAt } from '../domain/time.js';
@@ -106,7 +106,6 @@ export default function DemoToolkit() {
           </div>
           <div className="row">
             <Link to="/sign-in" className="btn btn-outline btn-sm">Switch demo student{student ? ` (now ${student.label})` : ''}</Link>
-            <Link to="/demo/labels" className="btn btn-outline btn-sm"><Printer aria-hidden="true" />Printable QR labels</Link>
             <button type="button" className="btn btn-danger btn-sm" disabled={!controlsOpen} onClick={() => setConfirmReset(true)}><RotateCcw aria-hidden="true" />Reset all demo data</button>
           </div>
         </section>

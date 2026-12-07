@@ -102,7 +102,7 @@ export function CameraScanner({ onScan, disabled }) {
             {status === 'error' ? <CameraOff aria-hidden="true" /> : <Camera aria-hidden="true" />}
             <div role={status === 'error' ? 'alert' : 'status'}>
               {status === 'starting' && 'Starting camera…'}
-              {status === 'idle' && 'Point your camera at the QR label attached to the reserved seat.'}
+              {status === 'idle' && 'Point your camera at the printed shared demo QR. The actual design uses a separate QR for each seat.'}
               {status === 'error' && <><strong style={{ color: '#fff' }}>Camera unavailable.</strong> {error}</>}
             </div>
             {status !== 'starting' && (

@@ -10,7 +10,7 @@ lingkungan nyata. **Jangan menulis PASS untuk skenario yang belum benar-benar di
    Supabase. Bar atas website **tidak** boleh menampilkan *Local demo mode*.
 2. Perangkat: **Laptop** (Chrome/Edge), **HP 1** (kamera, browser apa saja), **HP 2** atau jendela *incognito* sebagai perangkat lain.
 3. Saat demo, buka toolkit bersama (`update public.demo_settings set toolkit_open = true;`), lalu buka
-   **Demo Toolkit → Printable QR labels** di layar kedua atau cetak label untuk `ML-IND-017`, `ML-IND-018`, `ML-PC-03`.
+   **Satu shared demo QR** (`capstone-shared-demo-seat-qr.png`) pada layar kedua atau cetak. Mode ini tidak memverifikasi identitas fisik kursi; untuk verifikasi sebenarnya, rancangan laporan tetap memerlukan QR per kursi.
 4. Jika jam asli di luar jam buka (malam/akhir pekan WIB), di Demo Toolkit klik **Jump to next weekday 12:30 WIB** (berlaku untuk semua perangkat).
 5. Di Demo Toolkit klik **Run simulated verification walk** supaya status fixture segar (< 20 menit).
 

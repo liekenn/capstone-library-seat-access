@@ -1,4 +1,5 @@
 import { value } from '../config/policy.js';
+import { SHARED_DEMO_QR_TOKEN } from '../services/qrToken.js';
 import { areaById, PHASE } from '../data/areas.js';
 import { PHASE1_SEATS, seatById, seatByToken } from '../data/registry.js';
 import { buildFixture } from '../data/demoFixture.js';
@@ -192,7 +193,17 @@ export function checkIn(prev, { sessionId, token, seatNumber, method, requestId 
     seat = seatById(id);
     if (!seat || seat.phase !== PHASE.ONE) return fail(state, 'UNKNOWN_SEAT', `"${id || '(empty)'}" is not a Phase 1 seat number.`);
   } else {
-    seat = seatByToken(String(token ?? '').trim());
+    // Shared QR is only a controlled demo shortcut; it DOES NOT verify the physical chair.
+    // Resolve it to the signed-in user's own HELD booking, never to an arbitrary seat.
+    if (String(token ?? '').trim() === SHARED_DEMO_QR_TOKEN) {
+      const ownBooking = activeBookingForSession(state, sessionId);
+      if (ownBooking?.state !== BOOKING.HELD && ownBooking?.state !== BOOKING.CHECKED_IN) {
+        return fail(state, 'DEMO_BOOKING_REQUIRED', 'Reserve a seat before scanning the shared demo QR. Walk-in check-in requires a seat-specific QR.');
+      }
+      seat = seatById(ownBooking.seatId);
+    } else {
+      seat = seatByToken(String(token ?? '').trim());
+    }
     if (!seat) {
       log(state, now, 'CHECKIN_INVALID_TOKEN', { method });
       return fail(state, 'INVALID_TOKEN', 'This QR code is not a recognised seat label for the Phase 1 pilot.');

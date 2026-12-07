@@ -73,7 +73,7 @@ export default function CheckIn() {
       <header className="page-head">
         <span className="eyebrow"><span className="screen-code">S3</span> Check in at seat</span>
         <h1>Check in at your seat</h1>
-        <p className="lead">Scan the QR label <strong>on the physical seat</strong> you booked. The system verifies your session, booking, seat token and check-in time. The separate booking-handoff QR only opens a booking on another device; it cannot check you in.</p>
+        <p className="lead">For this academic demo, scan the <strong>one shared printed demo QR</strong> after reserving a seat. The system verifies your booking and check-in time. This shared code does not verify your physical seat location. The original design uses a different QR per seat.</p>
       </header>
       <SystemNotices />
 
@@ -86,7 +86,7 @@ export default function CheckIn() {
                 {method === 'demo' && <SimBadge>Demo scan – simulates the camera</SimBadge>}
               </div>
               <Notice tone="info" title="Which QR should I scan?">
-                Scan the <strong>seat-specific QR attached to your chair or workstation</strong>, not the temporary booking handoff QR. During a supervised demo, the project presenter can <Link to="/demo/labels">print a seat QR label</Link> for the selected seat. No physical labels should be installed in the library without approval.
+                Use the <strong>single shared demo QR image</strong> supplied separately by the presenters. It works for any Phase 1 area but only for your own active reservation during its valid check-in window. This is a <strong>demo simulation</strong>: it does not prove that you are at the booked chair. The final proposed system still requires seat-specific QR labels.
               </Notice>
               <div className="method-tabs" role="tablist" aria-label="Check-in method">
                 {linkToken && <button type="button" role="tab" aria-selected={method === 'link'} onClick={() => setMethod('link')}><ScanLine aria-hidden="true" />Scanned link</button>}
@@ -97,7 +97,7 @@ export default function CheckIn() {
 
               {method === 'link' && linkToken && (
                 <div className="stack">
-                  <Notice tone="info" title="Seat QR label detected.">Your phone opened this page from a seat label. The label carries an opaque token, not the seat ID. Confirm to send the check-in request.</Notice>
+                  <Notice tone="info" title="QR link opened.">Confirm check-in for your current booking. The shared demo QR is not a physical seat-location verification.</Notice>
                   <button type="button" className="btn btn-primary btn-lg" disabled={busy} onClick={() => submit({ token: linkToken, method: 'QR_LINK' })}>
                     <CircleCheck aria-hidden="true" />Confirm check-in at this seat
                   </button>
@@ -108,7 +108,7 @@ export default function CheckIn() {
                 <div className="stack">
                   <p className="small muted" style={{ margin: 0 }}>
                     For a desktop demo: pick the label you are “standing at”. This sends the same opaque token that the printed label holds.
-                    You can also open <Link to="/demo/labels">printable demo labels</Link> on another screen and use the camera.
+                    The presenters will provide one printable shared demo QR image outside the website.
                   </p>
                   <div className="chip-group" role="group" aria-label="Area">
                     {PHASE1_AREAS.map((a) => (
@@ -188,7 +188,7 @@ export default function CheckIn() {
               {!mine && (
                 <div className="stack" style={{ gap: 10 }}>
                   <span className="booking-pill">No active booking</span>
-                  <p className="small" style={{ margin: 0 }}><strong>Walk-in check-in:</strong> scan the label of a verified AVAILABLE seat to start a session without a hold (Table 6.8, T17). Held seats are refused.</p>
+                  <p className="small" style={{ margin: 0 }}><strong>For the single shared demo QR:</strong> make a reservation first. Walk-in check-in is only possible with a real seat-specific QR; the shared code cannot identify a walk-in chair.</p>
                   <Link className="btn btn-outline btn-sm" to="/find">Find a seat to hold instead</Link>
                 </div>
               )}
@@ -198,7 +198,7 @@ export default function CheckIn() {
               <ul className="check-list">
                 <Check ok={Boolean(sessionId)}>Signed-in demo session (not university authentication)</Check>
                 <Check ok={mine ? true : null}>{held ? 'Active HELD booking found' : mine ? 'Active session found' : 'No hold – walk-in rules apply'}</Check>
-                <Check ok={result ? (OK_CODES.includes(result.code) ? true : ['WRONG_SEAT', 'WRONG_USER', 'INVALID_TOKEN', 'UNKNOWN_SEAT'].includes(result.code) ? false : null) : null}>Seat label matches the booking</Check>
+                <Check ok={result ? (OK_CODES.includes(result.code) ? true : ['WRONG_SEAT', 'WRONG_USER', 'INVALID_TOKEN', 'UNKNOWN_SEAT', 'DEMO_BOOKING_REQUIRED'].includes(result.code) ? false : null) : null}>QR token and booking authorization verified (demo QR does not prove physical seat)</Check>
                 <Check ok={held ? inWindow : null}>Inside the check-in window{held ? ` (${formatTime(held.startAt)}–${formatTime(held.graceDeadline)})` : ''}</Check>
                 <Check ok={result ? result.code !== 'REPLAYED_REQUEST' : null}>Request not replayed</Check>
               </ul>

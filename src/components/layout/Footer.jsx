@@ -35,7 +35,6 @@ export function Footer() {
             <h4>Academic testing</h4>
             <ul>
               <li><Link to="/demo">Demo Toolkit</Link></li>
-              <li><Link to="/demo/labels">Demo QR labels</Link></li>
             </ul>
           </div>
         </div>

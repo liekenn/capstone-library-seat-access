@@ -27,7 +27,7 @@
 4. In Codespaces Explorer, right-click `private-labels/seat-qr-labels.html` and download it to your laptop. Open it in Chrome and print the label(s). The QR code is generated locally with the existing `qrcode` dependency, not sent to a third-party QR generator.
 5. During the demo, show the printed label or the label HTML on a different screen, then use the **phone's built-in Camera** to scan it. The website's Camera tab is also supported.
 
-**Simpler supervised alternative:** enable `toolkit_open` temporarily in Supabase, open `/#/demo/labels`, and print the desired area, then immediately disable `toolkit_open` again. That page is already part of v2. Be aware that opening this control exposes demo label tokens to website users during that window, so prefer the private CSV method when possible.
+**Academic demo mode:** The website QR-label listing was removed. Use the standalone `capstone-shared-demo-seat-qr.png` image from the patch archive instead. This one QR is reusable for any existing authorized Phase 1 HELD booking; unlike real seat-specific QR labels, it does not verify physical chair location. The separate private CSV print generator remains available for demonstrating the report-faithful per-seat mechanism.
 
 ## Camera troubleshooting
 

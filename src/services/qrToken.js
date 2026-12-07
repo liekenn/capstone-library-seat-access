@@ -7,6 +7,8 @@ export function checkInUrlForToken(token) {
   return `${origin}${pathname}#/c/${token}`;
 }
 
+export const SHARED_DEMO_QR_TOKEN = 'qaklshared2026demo';
+
 /** Accepts a full check-in URL or a bare token; returns the token or null. */
 export function extractToken(text) {
   const raw = String(text ?? '').trim();

@@ -105,7 +105,7 @@ fixture simulasi (status lebih dari 20 menit otomatis menjadi UNKNOWN) dan **tid
 
 ### Mencetak label QR kursi
 
-Cara A (website): buka toolkit (SQL di atas) → **Demo Toolkit → Printable QR labels** → cetak per area → tutup toolkit lagi.
+Demo simplifikasi: gunakan satu file gambar **`capstone-shared-demo-seat-qr.png`** terpisah dan jalankan migration `20261207000500_shared_demo_qr.sql`. Halaman printable QR labels telah dihapus dari website; satu QR tidak memverifikasi lokasi kursi fisik.
 
 Cara B (tanpa membuka toolkit): jalankan di SQL Editor lalu buat QR dari kolom `url` (ganti alamat situsmu):
 
