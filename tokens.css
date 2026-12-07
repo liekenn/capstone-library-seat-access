@@ -1,0 +1,71 @@
+:root {
+  /* Brand palette drawn from the library photograph: navy, warm wood, off-white, turquoise. */
+  --navy-950: #081428;
+  --navy-900: #0f2340;
+  --navy-800: #16325c;
+  --navy-700: #1f4477;
+  --navy-600: #2b5a96;
+  --navy-100: #e3eaf5;
+  --navy-50: #f1f5fb;
+
+  --teal-700: #0b766e;
+  --teal-600: #0d8f85;
+  --teal-500: #14b8a6;
+  --teal-400: #2dd4bf;
+  --teal-100: #ccfbf1;
+  --teal-50: #effdfa;
+
+  --wood-700: #7a4a1f;
+  --wood-600: #9a5f2a;
+  --wood-500: #c08a52;
+  --wood-200: #ead6bd;
+  --wood-100: #f5ebdd;
+
+  --paper: #f8f5ef;
+  --paper-2: #f1ece3;
+  --white: #ffffff;
+  --ink: #142033;
+  --ink-2: #3c4a5e;
+  --ink-3: #66748a;
+  --line: #e2dcd1;
+  --line-2: #d3cbbd;
+
+  --danger-700: #a61b1b;
+  --danger-50: #fdf1f1;
+  --warn-700: #8a5300;
+  --warn-50: #fff7e8;
+  --ok-700: #0b766e;
+
+  /* Physical status colours – always paired with an icon and a text label. */
+  --st-available: #0d8f85;
+  --st-available-bg: #dcf7f2;
+  --st-occupied: #4a5568;
+  --st-occupied-bg: #e6e9ee;
+  --st-belongings: #a45a08;
+  --st-belongings-bg: #fcecd5;
+  --st-held: #1f5fbf;
+  --st-held-bg: #dfeafb;
+  --st-away: #6d3fc0;
+  --st-away-bg: #ece4fb;
+  --st-oos: #a61b1b;
+  --st-oos-bg: #fbe3e3;
+  --st-unknown: #5d6675;
+  --st-unknown-bg: #eceef1;
+
+  --font-sans: 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-serif: 'Fraunces Variable', 'Fraunces', Georgia, 'Times New Roman', serif;
+  --font-mono: ui-monospace, 'SFMono-Regular', 'JetBrains Mono', Menlo, Consolas, monospace;
+
+  --radius-sm: 8px;
+  --radius: 14px;
+  --radius-lg: 22px;
+  --radius-xl: 30px;
+
+  --shadow-sm: 0 1px 2px rgba(15, 35, 64, 0.06), 0 1px 1px rgba(15, 35, 64, 0.04);
+  --shadow: 0 8px 24px -12px rgba(15, 35, 64, 0.22), 0 2px 6px rgba(15, 35, 64, 0.06);
+  --shadow-lg: 0 30px 60px -30px rgba(15, 35, 64, 0.45), 0 10px 24px -12px rgba(15, 35, 64, 0.18);
+
+  --container: 1200px;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --header-h: 72px;
+}
