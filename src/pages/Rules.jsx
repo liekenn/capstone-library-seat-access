@@ -13,7 +13,7 @@ export default function Rules() {
       </header>
       <div className="stack-lg">
         <Notice tone="sim" title="Academic Practice Mode (online demo only)">
-          Website testing is available 24/7. Start time defaults to Now, early QR check-in is permitted up to 60 minutes before the booked start,
+          Website testing is available 24/7. Any HH:mm WIB is selectable in Practice Mode, and a shared QR may be scanned immediately after booking,
           and the 20-minute simulated-status freshness cutoff is disabled for the prepared fixture. These are explicit DEMO OVERRIDES,
           not approved library operating hours, not field observations and not modifications to the report's engineering requirements.
           QR token, booking ownership, replay prevention and 15-minute deadline checks still apply.

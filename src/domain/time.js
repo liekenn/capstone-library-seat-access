@@ -33,7 +33,7 @@ export function isOpen(ms, calendar = 'term', practiceMode = false) {
 
 /** Closing time (ms) on the library day that contains `ms`. */
 export function closingAt(ms, calendar = 'term', practiceMode = false) {
-  if (practiceMode) return ms + 4 * 60 * MINUTE; // Allows a full 3-hour simulated session.
+  if (practiceMode) return ms + 48 * 60 * MINUTE; // Demo future holds survive until their check-in deadline.
   return libParts(ms).dayStartMs + hoursFor(calendar).close * MINUTE;
 }
 
@@ -97,7 +97,7 @@ export function parseLibraryClock(clock, now, practiceMode = false) {
   const [hh, mm] = clock.split(':').map(Number);
   let at = libParts(now).dayStartMs + (hh * 60 + mm) * MINUTE;
   // Demo bookings made around midnight can pick 00:01 of the next day.
-  if (practiceMode && at < now - MINUTE && libParts(now).minutes >= 23 * 60) at += DAY;
+  if (practiceMode && at < now - MINUTE) at += DAY; // Any past HH:mm becomes its next occurrence.
   return at;
 }
 

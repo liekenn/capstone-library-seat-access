@@ -54,8 +54,9 @@ export default function SeatDetail() {
   const options = startOptions(now, state.calendar, state.demoPractice);
   // The input represents the LIBRARY's WIB time even if the visitor is abroad.
   // Until the user edits it, the default advances to the next minute.
-  const selectedClock = startChoice === null ? (state.demoPractice ? formatTime(now) : nextMinuteClock(now)) : startChoice;
-  const startAt = state.demoPractice && startChoice === null ? now : parseLibraryClock(selectedClock, now, state.demoPractice);
+  // One editable HH:mm input. Default is the next minute; not a mandatory Start now action.
+  const selectedClock = startChoice === null ? nextMinuteClock(now) : startChoice;
+  const startAt = parseLibraryClock(selectedClock, now, state.demoPractice);
   // Dry run with the same rules enforced by the database at submit time.
   const dry = isPilot && sessionId
     ? (Number.isFinite(startAt)
@@ -173,19 +174,7 @@ export default function SeatDetail() {
               <StudentGate purpose="reserve">
                 <div className="stack">
                   <div className="field">
-                    <label htmlFor="start">Start time · WIB</label>
-                    {state.demoPractice && (
-                      <div className="row" style={{ marginBottom: 10, gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>
-                        <button
-                          type="button"
-                          className={`btn btn-sm ${startChoice === null ? 'btn-primary' : 'btn-outline'}`}
-                          onClick={() => setStartChoice(null)}
-                        >
-                          Start now ({formatTime(now)} WIB)
-                        </button>
-                        <span className="tiny muted">{startChoice === null ? 'Selected: start immediately' : `Custom time · current WIB is ${formatTime(now)}`}</span>
-                      </div>
-                    )}
+                    <label htmlFor="start">Start time</label>
                     <input
                       id="start"
                       type="time"
@@ -193,10 +182,10 @@ export default function SeatDetail() {
                       className="input"
                       value={selectedClock}
                       onChange={(e) => setStartChoice(e.target.value)}
-                      disabled={!options.length}
+                      disabled={!state.demoPractice && !options.length}
                       aria-describedby="start-help"
                     />
-                    <span className="hint" id="start-help">{state.demoPractice ? "Practice Mode is open 24/7. Tap Start now to book immediately, or enter a future WIB time within 60 minutes. Past times are not bookable. The shared QR can be scanned after booking (academic simulation only)." : "Choose any minute up to 60 minutes ahead before library closing. The 15-minute arrival grace begins at the reserved time."}</span>
+                    <span className="hint" id="start-help">{state.demoPractice ? "Choose any HH:mm in WIB (00:00-23:59). No fixed 15-minute steps or 60-minute limit. A time already passed today means its next occurrence. Scan the shared demo QR immediately after booking (academic simulation only)." : "Choose any minute up to 60 minutes ahead before library closing. The 15-minute arrival grace begins at the reserved time."}</span>
                   </div>
                   {dry && !dry.ok && (
                     <div className="blocked-reason" role="status">

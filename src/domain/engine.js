@@ -111,9 +111,14 @@ export function reserve(prev, { sessionId, seatId, startAt }, now) {
       : `${seatId} is in a Phase 2 area. Phase 2 positions are status display and walk-in only; QR advance holds are not available.`);
   }
   if (!isOpen(now, state.calendar, state.demoPractice)) return fail(prev, 'CLOSED', 'The library is closed now, so no hold can be placed.');
-  if (start < now - MINUTE || start > now + value('bookingHorizonMs') || start >= closingAt(now, state.calendar, state.demoPractice)) {
+  // Practice: every HH:mm clock value is eligible (its next occurrence is <24 h away).
+  // Outside Practice Mode retain the report's usual one-hour horizon and closing rule.
+  const startOutOfRange = state.demoPractice
+    ? start < now - MINUTE || start > now + 24 * 60 * MINUTE
+    : start < now - MINUTE || start > now + value('bookingHorizonMs') || start >= closingAt(now, state.calendar, state.demoPractice);
+  if (startOutOfRange) {
     return fail(prev, 'START_OUT_OF_RANGE', state.demoPractice
-      ? `Current demo time is ${formatTime(now)} WIB. Tap Start now, or choose a future WIB time within 60 minutes. Past times cannot be booked.`
+      ? 'Choose any valid time from 00:00 to 23:59 WIB; earlier times roll over to the next day.'
       : 'Choose a start time between now and the booking horizon, before closing time.');
   }
 
@@ -228,7 +233,7 @@ export function checkIn(prev, { sessionId, token, seatNumber, method, requestId 
       log(state, now, 'CHECKIN_WRONG_SEAT', { bookingId: mine.id, heldSeat: mine.seatId, scannedSeat: seat.seatId });
       return fail(state, 'WRONG_SEAT', `Wrong seat. Your booking ${mine.id} is for ${mine.seatId}, but you scanned ${seat.seatId}. Your hold is unchanged.`, { bookingId: mine.id });
     }
-    if (now < mine.startAt - (state.demoPractice ? value('bookingHorizonMs') : value('earlyCheckInMs'))) {
+    if (now < mine.startAt - (state.demoPractice ? 24 * 60 * MINUTE : value('earlyCheckInMs'))) {
       return fail(state, 'TOO_EARLY', `Check-in opens at ${formatTime(mine.startAt)} (your reserved start time).`, { bookingId: mine.id });
     }
     if (now >= mine.graceDeadline) {
