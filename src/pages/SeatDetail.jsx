@@ -77,6 +77,24 @@ export default function SeatDetail() {
     }
   };
 
+  // The absolute deadline is enforced by Supabase. Do not leave a stale "confirmed" card
+  // visible after a 30-second no-show expiry.
+  if (confirmed && state.bookings.some((b) => b.id === confirmed.id && b.state === 'EXPIRED')) {
+    return (
+      <div className="container page" style={{ maxWidth: 720 }}>
+        <div className="card card-pad stack">
+          <span className="eyebrow">Booking expired</span>
+          <h1>Check-in deadline passed</h1>
+          <Notice tone="warn">Booking {confirmed.id} expired without check-in. The seat is UNKNOWN until verified; it is not automatically available again.</Notice>
+          <div className="row">
+            <Link className="btn btn-primary" to="/find">Find another available seat</Link>
+            <Link className="btn btn-outline" to="/my-booking">View booking history</Link>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   if (confirmed) {
     return (
       <div className="container page" style={{ maxWidth: 720 }}>
@@ -87,7 +105,7 @@ export default function SeatDetail() {
           <p className="muted" style={{ marginTop: 6 }}>Seat <strong>{confirmed.seatId}</strong> · {SEAT_TYPES[confirmed.seatType].long}</p>
           <dl className="kv" style={{ textAlign: 'left', margin: '22px auto', maxWidth: 460 }}>
             <dt>Reserved start</dt><dd>{formatDateTime(confirmed.startAt)}</dd>
-            <dt>Check in before</dt><dd>{formatTime(confirmed.graceDeadline)} WIB (15-minute arrival grace)</dd>
+            <dt>Check in before</dt><dd>{formatTime(confirmed.graceDeadline)} WIB {state.demoPractice ? `(30-second demo countdown from booking)` : `(15-minute arrival grace)`}</dd>
             <dt>Session after check-in</dt><dd>{state.demoPractice ? 'Up to 3 hours in Practice Mode' : 'Up to 3 hours, ends at closing time at the latest'}</dd>
           </dl>
           <Notice tone="info">Go to the seat and scan its QR label. If you do not check in before the deadline, the booking expires and the seat is <strong>not</strong> automatically released as available.</Notice>
@@ -150,7 +168,7 @@ export default function SeatDetail() {
                 <strong>Reservation rules for this seat</strong>
                 <ul>
                   <li>Only a verified AVAILABLE seat within the {area.id} cap can be held: {heldAdvanceCount(state, area.id)} of {area.holdCap} advance holds in use.</li>
-                  <li>Check in at this seat within {POLICY.arrivalGraceMs.display} of your start time.</li>
+                  <li>{state.demoPractice ? "Demo: scan the shared QR within 30 seconds after reserving. The booking expires if not checked in." : `Check in at this seat within ${POLICY.arrivalGraceMs.display} of your start time.`}</li>
                   <li>Session: {POLICY.maxSessionMs.display.toLowerCase()}. Reminders {POLICY.remindersBeforeEndMs.display}.</li>
                   <li>One active booking per student session. Expiry or checkout never marks the seat AVAILABLE by itself.</li>
                 </ul>
@@ -185,7 +203,7 @@ export default function SeatDetail() {
                       disabled={!state.demoPractice && !options.length}
                       aria-describedby="start-help"
                     />
-                    <span className="hint" id="start-help">{state.demoPractice ? "Choose any HH:mm in WIB (00:00-23:59). No fixed 15-minute steps or 60-minute limit. A time already passed today means its next occurrence. Scan the shared demo QR immediately after booking (academic simulation only)." : "Choose any minute up to 60 minutes ahead before library closing. The 15-minute arrival grace begins at the reserved time."}</span>
+                    <span className="hint" id="start-help">{state.demoPractice ? "Choose any HH:mm in WIB (00:00-23:59). No fixed 15-minute steps or 60-minute limit. A time already passed today means its next occurrence. Scan the shared demo QR within 30 seconds after booking or this demo reservation expires." : "Choose any minute up to 60 minutes ahead before library closing. The 15-minute arrival grace begins at the reserved time."}</span>
                   </div>
                   {dry && !dry.ok && (
                     <div className="blocked-reason" role="status">

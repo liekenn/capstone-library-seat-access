@@ -21,7 +21,7 @@ export function SessionBanner() {
   const soundedFor = useRef(null);
   const bookingId = b?.id;
   const bookingState = b?.state;
-  const checkinStart = b?.startAt;
+  const checkinStart = state.demoPractice ? b?.createdAt : b?.startAt;
 
   useEffect(() => {
     if (!soundEnabled || !bookingId || bookingState !== BOOKING.HELD ||
@@ -46,7 +46,7 @@ export function SessionBanner() {
       setSoundEnabled(true);
       setSoundMessage('Alarm ready · did you hear it? Keep this tab open.');
       // If check-in is already open, the tap itself is the reminder. Avoid doubling it.
-      if (b && b.state === BOOKING.HELD && now >= b.startAt) soundedFor.current = b.id;
+      if (b && b.state === BOOKING.HELD && now >= (state.demoPractice ? b.createdAt : b.startAt)) soundedFor.current = b.id;
     } catch {
       setSoundEnabled(false);
       setSoundError('Audio was blocked. Turn up MEDIA volume, disconnect Bluetooth earbuds if needed, and tap Enable alarm again.');
@@ -76,7 +76,7 @@ export function SessionBanner() {
             <div>
               <div className="sb-title">Seat {b.seatId} is held · {b.id}</div>
               <div className="sb-sub">
-                {state.demoPractice ? 'Practice Mode: scan the shared QR now · ' : beforeStart ? `Check-in opens ${formatTime(b.startAt)} · ` : ''}Check in before {formatTime(b.graceDeadline)} or the booking expires.
+                {state.demoPractice ? 'Practice Mode: 30 seconds to scan the shared QR after booking · ' : beforeStart ? `Check-in opens ${formatTime(b.startAt)} · ` : ''}Check in before {formatTime(b.graceDeadline)} or the booking expires.
               </div>
             </div>
           </div>

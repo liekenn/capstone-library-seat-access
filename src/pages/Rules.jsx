@@ -16,7 +16,7 @@ export default function Rules() {
           Website testing is available 24/7. Any HH:mm WIB is selectable in Practice Mode, and a shared QR may be scanned immediately after booking,
           and the 20-minute simulated-status freshness cutoff is disabled for the prepared fixture. These are explicit DEMO OVERRIDES,
           not approved library operating hours, not field observations and not modifications to the report's engineering requirements.
-          QR token, booking ownership, replay prevention and 15-minute deadline checks still apply.
+          QR token, booking ownership and replay prevention still apply. In this online demo, an unconfirmed reservation expires 30 seconds after booking (the original report proposes 15 minutes after the reserved start).
         </Notice>
         <div className="row">
           {Object.keys(PROVENANCE).map((k) => <span key={k} className="row" style={{ gap: 8 }}><ProvenanceBadge provenance={k} /><span className="small muted">{PROVENANCE[k]}</span></span>)}

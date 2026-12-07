@@ -49,7 +49,7 @@ export default function Home() {
         <div className="card" role="list" aria-label="Phase 1 pilot facts">
           <div className="stat" role="listitem"><div className="num">84</div><div className="lbl">Phase 1 positions in four areas</div><div className="src">Registry, report Table 6.7</div></div>
           <div className="stat" role="listitem"><div className="num">42</div><div className="lbl">Maximum advance holds (50%)</div><div className="src">Proposed cap, Table 6.8</div></div>
-          <div className="stat" role="listitem"><div className="num">15<small style={{ fontSize: '1rem' }}> min</small></div><div className="lbl">Arrival grace after start time</div><div className="src">Proposed, Table 6.2</div></div>
+          <div className="stat" role="listitem"><div className="num">{state.demoPractice ? 30 : 15}<small style={{ fontSize: '1rem' }}> {state.demoPractice ? 'sec' : 'min'}</small></div><div className="lbl">{state.demoPractice ? 'Demo check-in countdown after booking' : 'Arrival grace after start time'}</div><div className="src">{state.demoPractice ? 'Academic demo override only' : 'Proposed, Table 6.2'}</div></div>
           <div className="stat" role="listitem"><div className="num">3<small style={{ fontSize: '1rem' }}> h</small></div><div className="lbl">Maximum session after check-in</div><div className="src">Proposed, Table 6.2</div></div>
         </div>
       </div>
@@ -99,7 +99,7 @@ export default function Home() {
           <div className="steps">
             <div className="step"><span className="code">S1</span><span className="step-no">01</span><div className="step-icon"><Search aria-hidden="true" /></div><h3>Find a seat</h3><p>Filter by seat type and area. Every count shows when it was last verified; stale data becomes UNKNOWN.</p></div>
             <div className="step"><span className="code">S2</span><span className="step-no">02</span><div className="step-icon"><CalendarClock aria-hidden="true" /></div><h3>Hold a specific seat</h3><p>Reserve only a recently verified, available seat within the area cap. You get a Booking ID and a deadline.</p></div>
-            <div className="step"><span className="code">S3</span><span className="step-no">03</span><div className="step-icon"><QrCode aria-hidden="true" /></div><h3>Scan at the seat</h3><p>Check-in needs the right seat label, your own active hold and the 15-minute arrival window.</p></div>
+            <div className="step"><span className="code">S3</span><span className="step-no">03</span><div className="step-icon"><QrCode aria-hidden="true" /></div><h3>Scan at the seat</h3><p>{state.demoPractice ? 'Use the shared demo QR within 30 seconds of booking. A missed deadline expires the hold.' : 'Check-in needs the right seat label, your own active hold and the 15-minute arrival window.'}</p></div>
             <div className="step"><span className="code">S4</span><span className="step-no">04</span><div className="step-icon"><CircleHelp aria-hidden="true" /></div><h3>Report a problem</h3><p>If the seat is taken or broken, report it. The seat turns UNKNOWN and waits for staff verification.</p></div>
           </div>
         </div>

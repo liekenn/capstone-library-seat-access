@@ -150,7 +150,9 @@ export function reserve(prev, { sessionId, seatId, startAt }, now) {
     id, seatId, areaId: seat.areaId, seatType: seat.seatType,
     sessionId, studentLabel: studentLabelFor(state, sessionId), kind: 'ADVANCE',
     state: BOOKING.REQUESTED, createdAt: now, startAt: start,
-    graceDeadline: start + value('arrivalGraceMs'),
+    // Demo check-in: 30 seconds from the time of reservation, regardless of chosen HH:mm start.
+    // Outside Practice Mode, use the 15-minute report-based arrival grace from the start time.
+    graceDeadline: state.demoPractice ? now + 30_000 : start + value('arrivalGraceMs'),
     checkedInAt: null, sessionEnd: null, endedAt: null, checkinMethod: null,
     flags: [], renewal: null,
     history: [{ from: null, to: BOOKING.REQUESTED, at: now, note: 'Reservation requested' }],
