@@ -36,7 +36,7 @@ export default function CheckIn() {
 
   const mine = sessionId ? activeBookingForSession(state, sessionId) : null;
   const held = mine?.state === BOOKING.HELD ? mine : null;
-  const inWindow = held ? now >= held.startAt && now < held.graceDeadline : null;
+  const inWindow = held ? (state.demoPractice || now >= held.startAt) && now < held.graceDeadline : null;
 
   const submit = async (payload) => {
     setBusy(true);
@@ -79,7 +79,7 @@ export default function CheckIn() {
       <header className="page-head">
         <span className="eyebrow"><span className="screen-code">S3</span> Check in at seat</span>
         <h1>Check in at your seat</h1>
-        <p className="lead">For this academic demo, scan the <strong>one shared printed demo QR</strong> after reserving a seat. The system verifies your booking and check-in time. This shared code does not verify your physical seat location. The original design uses a different QR per seat.</p>
+        <p className="lead">For this academic demo, scan the <strong>one shared printed demo QR</strong> after reserving a seat. The system verifies your booking and check-in deadline. In academic Practice Mode, QR check-in can happen immediately after booking. This shared code does not verify your physical seat location. The original design uses a different QR per seat.</p>
       </header>
       <SystemNotices />
 
@@ -205,7 +205,7 @@ export default function CheckIn() {
                 <Check ok={Boolean(sessionId)}>Signed-in demo session (not university authentication)</Check>
                 <Check ok={mine ? true : null}>{held ? 'Active HELD booking found' : mine ? 'Active session found' : 'No hold – walk-in rules apply'}</Check>
                 <Check ok={result ? (OK_CODES.includes(result.code) ? true : ['WRONG_SEAT', 'WRONG_USER', 'INVALID_TOKEN', 'UNKNOWN_SEAT', 'DEMO_BOOKING_REQUIRED'].includes(result.code) ? false : null) : null}>QR token and booking authorization verified (demo QR does not prove physical seat)</Check>
-                <Check ok={held ? inWindow : null}>Inside the check-in window{held ? ` (${formatTime(held.startAt)}–${formatTime(held.graceDeadline)})` : ''}</Check>
+                <Check ok={held ? inWindow : null}>Inside the check-in window{held ? ` (${state.demoPractice ? "Practice Mode: now" : formatTime(held.startAt)}–${formatTime(held.graceDeadline)})` : ''}</Check>
                 <Check ok={result ? result.code !== 'REPLAYED_REQUEST' : null}>Request not replayed</Check>
               </ul>
             </section>

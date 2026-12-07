@@ -56,9 +56,9 @@ const studentLabelFor = (state, sessionId) =>
 const isKnownSession = (state, sessionId) =>
   Boolean(sessionId) && Object.values(state.students).some((s) => s.sessionId === sessionId);
 
-function sessionEndFor(now, calendar) {
+function sessionEndFor(now, calendar, practiceMode = false) {
   const end = now + value('maxSessionMs');
-  return value('sessionEndCappedAtClosing') ? Math.min(end, closingAt(now, calendar)) : end;
+  return value('sessionEndCappedAtClosing') ? Math.min(end, closingAt(now, calendar, practiceMode)) : end;
 }
 
 function setSeatUnknown(state, seatId, now, evidence, reason, extra = {}) {
@@ -83,10 +83,10 @@ export const walkInAvailable = (state, areaId, now) =>
   PHASE1_SEATS.filter((s) => s.areaId === areaId && isOfferable(state, s.seatId, now)).map((s) => s.seatId);
 
 /** Start-time options for the reservation form. */
-export function startOptions(now, calendar = 'term') {
-  if (!isOpen(now, calendar)) return [];
+export function startOptions(now, calendar = 'term', practiceMode = false) {
+  if (!isOpen(now, calendar, practiceMode)) return [];
   const step = value('startStepMs');
-  const close = closingAt(now, calendar);
+  const close = closingAt(now, calendar, practiceMode);
   const opts = [{ value: now, label: `Now (${formatTime(now)})` }];
   const firstStep = Math.ceil((now + 1) / step) * step;
   for (let t = firstStep; t <= now + value('bookingHorizonMs') && t < close; t += step) {
@@ -110,8 +110,8 @@ export function reserve(prev, { sessionId, seatId, startAt }, now) {
       ? `${seatId} is a service computer and is not a student seat.`
       : `${seatId} is in a Phase 2 area. Phase 2 positions are status display and walk-in only; QR advance holds are not available.`);
   }
-  if (!isOpen(now, state.calendar)) return fail(prev, 'CLOSED', 'The library is closed now, so no hold can be placed.');
-  if (start < now - MINUTE || start > now + value('bookingHorizonMs') || start >= closingAt(now, state.calendar)) {
+  if (!isOpen(now, state.calendar, state.demoPractice)) return fail(prev, 'CLOSED', 'The library is closed now, so no hold can be placed.');
+  if (start < now - MINUTE || start > now + value('bookingHorizonMs') || start >= closingAt(now, state.calendar, state.demoPractice)) {
     return fail(prev, 'START_OUT_OF_RANGE', 'Choose a start time between now and the booking horizon, before closing time.');
   }
 
@@ -226,14 +226,14 @@ export function checkIn(prev, { sessionId, token, seatNumber, method, requestId 
       log(state, now, 'CHECKIN_WRONG_SEAT', { bookingId: mine.id, heldSeat: mine.seatId, scannedSeat: seat.seatId });
       return fail(state, 'WRONG_SEAT', `Wrong seat. Your booking ${mine.id} is for ${mine.seatId}, but you scanned ${seat.seatId}. Your hold is unchanged.`, { bookingId: mine.id });
     }
-    if (now < mine.startAt - value('earlyCheckInMs')) {
+    if (now < mine.startAt - (state.demoPractice ? value('bookingHorizonMs') : value('earlyCheckInMs'))) {
       return fail(state, 'TOO_EARLY', `Check-in opens at ${formatTime(mine.startAt)} (your reserved start time).`, { bookingId: mine.id });
     }
     if (now >= mine.graceDeadline) {
       return fail(state, 'GRACE_EXPIRED', `The check-in deadline (${formatTime(mine.graceDeadline)}) has passed. The booking expires.`, { bookingId: mine.id });
     }
     const updated = transition(mine, BOOKING.CHECKED_IN, now, `Valid on-site check-in (${method})`);
-    state.bookings[idx] = { ...updated, checkedInAt: now, sessionEnd: sessionEndFor(now, state.calendar), checkinMethod: method };
+    state.bookings[idx] = { ...updated, checkedInAt: now, sessionEnd: sessionEndFor(now, state.calendar, state.demoPractice), checkinMethod: method };
     log(state, now, 'CHECKED_IN', { bookingId: mine.id, seatId: seat.seatId, method });
     return { ok: true, code: 'CHECKED_IN', message: `Checked in at ${seat.seatId}.`, state, booking: state.bookings[idx] };
   }
@@ -249,7 +249,7 @@ export function checkIn(prev, { sessionId, token, seatNumber, method, requestId 
   if (method === 'MANUAL') {
     return fail(state, 'MANUAL_NEEDS_BOOKING', 'Seat-number entry is only a fallback for your own held booking. For walk-in check-in, scan the seat QR.');
   }
-  if (!isOpen(now, state.calendar)) return fail(state, 'CLOSED', 'The library is closed now.');
+  if (!isOpen(now, state.calendar, state.demoPractice)) return fail(state, 'CLOSED', 'The library is closed now.');
   const st = effectiveStatus(state, seat.seatId, now);
   if (!isOfferable(state, seat.seatId, now)) {
     return fail(state, 'NOT_AVAILABLE', `Walk-in check-in refused: ${seat.seatId} is ${st.status}${st.reason ? ` – ${st.reason}` : ''}.`, {
@@ -268,7 +268,7 @@ export function checkIn(prev, { sessionId, token, seatNumber, method, requestId 
     history: [{ from: null, to: BOOKING.REQUESTED, at: now, note: 'Walk-in scan at seat' }],
   };
   booking = transition(booking, BOOKING.CHECKED_IN, now, 'Walk-in check-in (no advance hold)');
-  booking = { ...booking, checkedInAt: now, sessionEnd: sessionEndFor(now, state.calendar) };
+  booking = { ...booking, checkedInAt: now, sessionEnd: sessionEndFor(now, state.calendar, state.demoPractice) };
   state.bookings.push(booking);
   log(state, now, 'WALK_IN_CHECKED_IN', { bookingId: id, seatId: seat.seatId });
   return { ok: true, code: 'WALK_IN_CHECKED_IN', message: `Walk-in check-in at ${seat.seatId}.`, state, booking };
@@ -375,7 +375,7 @@ export function tick(prev, now) {
   });
 
   state.bookings = state.bookings.map((b) => {
-    const close = closingAt(b.createdAt, state.calendar);
+    const close = closingAt(b.createdAt, state.calendar, state.demoPractice);
     if (now < close) return b;
     if (b.state === BOOKING.HELD) {
       changed = true;

@@ -67,7 +67,7 @@ export function SessionBanner() {
   if (!b) return null;
 
   if (b.state === BOOKING.HELD) {
-    const beforeStart = now < b.startAt;
+    const beforeStart = !state.demoPractice && now < b.startAt;
     return (
       <div className="session-banner held" role="region" aria-label="Active hold">
         <div className="container">
@@ -76,7 +76,7 @@ export function SessionBanner() {
             <div>
               <div className="sb-title">Seat {b.seatId} is held · {b.id}</div>
               <div className="sb-sub">
-                {beforeStart ? `Check-in opens ${formatTime(b.startAt)} · ` : ''}Check in before {formatTime(b.graceDeadline)} or the booking expires.
+                {state.demoPractice ? 'Practice Mode: scan the shared QR now · ' : beforeStart ? `Check-in opens ${formatTime(b.startAt)} · ` : ''}Check in before {formatTime(b.graceDeadline)} or the booking expires.
               </div>
             </div>
           </div>

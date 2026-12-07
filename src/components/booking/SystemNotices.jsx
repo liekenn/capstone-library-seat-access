@@ -7,6 +7,14 @@ import { Notice } from '../ui/Notice.jsx';
 /** Explains, in place, why statuses may all be UNKNOWN: closed library, outage or stale fixture. */
 export function SystemNotices() {
   const { state, now } = useDemo();
+  if (state.demoPractice) {
+    return <div className="stack" style={{ marginBottom: 20 }}>
+      <Notice tone="sim" title="Practice Mode · Always open for testing.">
+        All seat statuses are simulated, not live library occupancy. Reserve any time, then scan the shared demo QR to check in.
+        Published library opening hours and normal early-check-in rules still apply outside this academic simulation.
+      </Notice>
+    </div>;
+  }
   const open = isOpen(now, state.calendar);
   const stale = now - state.fixtureLoadedAt > value('freshnessLimitMs');
   return (

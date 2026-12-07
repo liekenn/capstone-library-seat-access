@@ -74,7 +74,7 @@ export default function FindSeat() {
       <div className="area-cards">
         {visibleAreas.map((a) => (
           <AreaCard key={a.id} area={a} summary={areaSummary(state, a.id, now)} now={now} selected={a.id === areaId}
-            heldAdvance={heldAdvanceCount(state, a.id)} onSelect={(id) => update({ area: id })} />
+            heldAdvance={heldAdvanceCount(state, a.id)} practiceMode={state.demoPractice} onSelect={(id) => update({ area: id })} />
         ))}
       </div>
 
@@ -90,7 +90,7 @@ export default function FindSeat() {
           <SeatMap areaId={area.id} state={state} now={now} onlyAvailable={onlyFree} mySeatId={mine?.seatId} />
           <div className="row-between" style={{ marginTop: 18 }}>
             <StatusLegend />
-            <FreshnessStamp verifiedAt={summary.newestVerifiedAt} now={now} prefix="Newest status" />
+            <FreshnessStamp verifiedAt={summary.newestVerifiedAt} now={now} prefix="Newest status" practiceMode={state.demoPractice} />
           </div>
 
           <div style={{ marginTop: 22 }}>

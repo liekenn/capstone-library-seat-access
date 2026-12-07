@@ -48,6 +48,7 @@ export function mapSnapshot(snap, { notifications = [], remindersFired = {} } = 
   return {
     schemaVersion: 1,
     online: true,
+    demoPractice: Boolean(snap?.settings?.demoPractice),
     calendar: snap?.settings?.calendar ?? 'term',
     outage: Boolean(snap?.settings?.outage),
     fixtureLoadedAt: snap?.settings?.fixtureLoadedAt ?? null,

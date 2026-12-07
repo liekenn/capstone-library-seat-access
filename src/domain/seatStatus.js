@@ -47,13 +47,13 @@ export function effectiveStatus(state, seatId, now) {
   if (rec.status === PHYSICAL.UNKNOWN) {
     return { ...withRec, status: PHYSICAL.UNKNOWN, reason: rec.reason };
   }
-  if (!isOpen(now, state.calendar)) {
+  if (!isOpen(now, state.calendar, state.demoPractice)) {
     return { ...withRec, status: PHYSICAL.UNKNOWN, evidence: 'CLOSING_RESET', lastKnown: rec.status, reason: 'The library is closed. All statuses reset to UNKNOWN until the next opening check (Table 6.10).' };
   }
   if (state.outage) {
     return { ...withRec, status: PHYSICAL.UNKNOWN, stale: true, lastKnown: rec.status, reason: 'Simulated service outage: last confirmed state is shown as stale and nothing is offered.' };
   }
-  if (ageMs > value('freshnessLimitMs')) {
+  if (!state.demoPractice && ageMs > value('freshnessLimitMs')) {
     return { ...withRec, status: PHYSICAL.UNKNOWN, stale: true, lastKnown: rec.status, reason: 'Last verification is older than the freshness limit, so the status is treated as UNKNOWN.' };
   }
   return { ...withRec, status: rec.status };

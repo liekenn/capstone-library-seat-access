@@ -14,7 +14,7 @@ const AREA_ICON = { 'ML-IND': Armchair, 'ML-PC': Monitor, 'ML-CUB': LayoutGrid, 
 export default function Home() {
   const { state, now, mode } = useDemo();
   const summaries = PHASE1_AREAS.map((a) => ({ area: a, s: areaSummary(state, a.id, now) }));
-  const open = isOpen(now, state.calendar);
+  const open = isOpen(now, state.calendar, state.demoPractice);
 
   return (
     <>

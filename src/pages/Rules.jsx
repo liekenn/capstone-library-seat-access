@@ -12,6 +12,12 @@ export default function Rules() {
         <p className="lead">Each value shows where it comes from. Report proposals are test parameters under evaluation, not approved library policy.</p>
       </header>
       <div className="stack-lg">
+        <Notice tone="sim" title="Academic Practice Mode (online demo only)">
+          Website testing is available 24/7. Start time defaults to Now, early QR check-in is permitted up to 60 minutes before the booked start,
+          and the 20-minute simulated-status freshness cutoff is disabled for the prepared fixture. These are explicit DEMO OVERRIDES,
+          not approved library operating hours, not field observations and not modifications to the report's engineering requirements.
+          QR token, booking ownership, replay prevention and 15-minute deadline checks still apply.
+        </Notice>
         <div className="row">
           {Object.keys(PROVENANCE).map((k) => <span key={k} className="row" style={{ gap: 8 }}><ProvenanceBadge provenance={k} /><span className="small muted">{PROVENANCE[k]}</span></span>)}
         </div>

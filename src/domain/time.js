@@ -24,14 +24,16 @@ export function isWeekday(ms) {
   return dow >= 1 && dow <= 5;
 }
 
-export function isOpen(ms, calendar = 'term') {
+export function isOpen(ms, calendar = 'term', practiceMode = false) {
+  if (practiceMode) return true; // Academic practice is deliberately available 24/7.
   const { minutes } = libParts(ms);
   const h = hoursFor(calendar);
   return isWeekday(ms) && minutes >= h.open && minutes < h.close;
 }
 
 /** Closing time (ms) on the library day that contains `ms`. */
-export function closingAt(ms, calendar = 'term') {
+export function closingAt(ms, calendar = 'term', practiceMode = false) {
+  if (practiceMode) return ms + 4 * 60 * MINUTE; // Allows a full 3-hour simulated session.
   return libParts(ms).dayStartMs + hoursFor(calendar).close * MINUTE;
 }
 
@@ -90,10 +92,13 @@ export function formatAge(ms) {
 /** Convert an HH:mm clock in the library's WIB timezone to today's epoch milliseconds.
  * Invalid or empty inputs produce NaN, never an unintended current-time booking.
  */
-export function parseLibraryClock(clock, now) {
+export function parseLibraryClock(clock, now, practiceMode = false) {
   if (typeof clock !== 'string' || !/^([01]\d|2[0-3]):[0-5]\d$/.test(clock)) return NaN;
   const [hh, mm] = clock.split(':').map(Number);
-  return libParts(now).dayStartMs + (hh * 60 + mm) * MINUTE;
+  let at = libParts(now).dayStartMs + (hh * 60 + mm) * MINUTE;
+  // Demo bookings made around midnight can pick 00:01 of the next day.
+  if (practiceMode && at < now - MINUTE && libParts(now).minutes >= 23 * 60) at += DAY;
+  return at;
 }
 
 /** One minute after the current minute (avoids already-past default start times). */

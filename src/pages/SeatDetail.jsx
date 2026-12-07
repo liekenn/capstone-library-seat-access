@@ -51,11 +51,11 @@ export default function SeatDetail() {
   const st = effectiveStatus(state, seat.seatId, now);
   const activeOnSeat = activeBookingForSeat(state, seat.seatId);
   const isPilot = seat.phase === PHASE.ONE;
-  const options = startOptions(now, state.calendar);
+  const options = startOptions(now, state.calendar, state.demoPractice);
   // The input represents the LIBRARY's WIB time even if the visitor is abroad.
   // Until the user edits it, the default advances to the next minute.
-  const selectedClock = startChoice === null ? nextMinuteClock(now) : startChoice;
-  const startAt = parseLibraryClock(selectedClock, now);
+  const selectedClock = startChoice === null ? (state.demoPractice ? formatTime(now) : nextMinuteClock(now)) : startChoice;
+  const startAt = state.demoPractice && startChoice === null ? now : parseLibraryClock(selectedClock, now, state.demoPractice);
   // Dry run with the same rules enforced by the database at submit time.
   const dry = isPilot && sessionId
     ? (Number.isFinite(startAt)
@@ -87,7 +87,7 @@ export default function SeatDetail() {
           <dl className="kv" style={{ textAlign: 'left', margin: '22px auto', maxWidth: 460 }}>
             <dt>Reserved start</dt><dd>{formatDateTime(confirmed.startAt)}</dd>
             <dt>Check in before</dt><dd>{formatTime(confirmed.graceDeadline)} WIB (15-minute arrival grace)</dd>
-            <dt>Session after check-in</dt><dd>Up to 3 hours, ends at closing time at the latest</dd>
+            <dt>Session after check-in</dt><dd>{state.demoPractice ? 'Up to 3 hours in Practice Mode' : 'Up to 3 hours, ends at closing time at the latest'}</dd>
           </dl>
           <Notice tone="info">Go to the seat and scan its QR label. If you do not check in before the deadline, the booking expires and the seat is <strong>not</strong> automatically released as available.</Notice>
           <div className="row" style={{ justifyContent: 'center', marginTop: 20 }}>
@@ -125,7 +125,7 @@ export default function SeatDetail() {
                 <span className="label">Physical seat status</span>
                 <StatusPill status={st.status} />
                 <p><strong>Evidence:</strong> {EVIDENCE[st.evidence] ?? st.evidence}</p>
-                {st.verifiedAt != null && <FreshnessStamp verifiedAt={st.verifiedAt} now={now} prefix="Recorded" />}
+                {st.verifiedAt != null && <FreshnessStamp verifiedAt={st.verifiedAt} now={now} prefix="Recorded" practiceMode={state.demoPractice} />}
                 {st.lastKnown && <p>Last confirmed state: {PHYSICAL_LABEL[st.lastKnown]} (no longer current)</p>}
                 {st.reason && <p>{st.reason}</p>}
               </div>
@@ -184,7 +184,7 @@ export default function SeatDetail() {
                       disabled={!options.length}
                       aria-describedby="start-help"
                     />
-                    <span className="hint" id="start-help">Choose any minute, e.g. 17:29. Same-day start times can be up to 60 minutes ahead and must be before library closing. The 15-minute check-in clock starts at your chosen time.</span>
+                    <span className="hint" id="start-help">{state.demoPractice ? "Practice Mode: defaults to Now. Any minute up to 60 minutes ahead is allowed; the same demo QR can be scanned immediately (academic simulation only)." : "Choose any minute up to 60 minutes ahead before library closing. The 15-minute arrival grace begins at the reserved time."}</span>
                   </div>
                   {dry && !dry.ok && (
                     <div className="blocked-reason" role="status">

@@ -3,7 +3,7 @@ import { SEAT_TYPES } from '../../data/areas.js';
 import { FreshnessStamp } from './FreshnessStamp.jsx';
 
 /** Counts by mutually exclusive physical state, with a proportional bar (Table 6.9 S1). */
-export function AreaCard({ area, summary, now, selected, onSelect, heldAdvance }) {
+export function AreaCard({ area, summary, now, selected, onSelect, heldAdvance, practiceMode = false }) {
   const total = area.count;
   const { counts } = summary;
   return (
@@ -30,7 +30,7 @@ export function AreaCard({ area, summary, now, selected, onSelect, heldAdvance }
       <div className="area-foot">
         <span>Advance holds {heldAdvance} / {area.holdCap}</span>
       </div>
-      <FreshnessStamp verifiedAt={summary.oldestVerifiedAt} now={now} prefix="Oldest status" />
+      <FreshnessStamp verifiedAt={summary.oldestVerifiedAt} now={now} prefix="Oldest status" practiceMode={practiceMode} />
     </div>
   );
 }
