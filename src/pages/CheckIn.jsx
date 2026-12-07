@@ -77,9 +77,9 @@ export default function CheckIn() {
   return (
     <div className="container page">
       <header className="page-head">
-        <span className="eyebrow"><span className="screen-code">S3</span> Check in at seat</span>
+        <span className="eyebrow">Check in at seat</span>
         <h1>Check in at your seat</h1>
-        <p className="lead">For this academic demo, scan the <strong>one shared printed demo QR</strong> after reserving a seat. The system verifies your booking and check-in deadline. In academic Practice Mode, QR check-in can happen immediately after booking. This shared code does not verify your physical seat location. The original design uses a different QR per seat.</p>
+        <p className="lead">Scan the <strong>shared demo QR</strong> after reserving. In Practice Mode, you can check in immediately. The system checks your booking and deadline, not your physical location. The proposed system uses seat-specific QR labels.</p>
       </header>
       <SystemNotices />
 
@@ -92,7 +92,7 @@ export default function CheckIn() {
                 {method === 'demo' && <SimBadge>Demo scan – simulates the camera</SimBadge>}
               </div>
               <Notice tone="info" title="Which QR should I scan?">
-                Use the <strong>single shared demo QR image</strong> supplied separately by the presenters. It works for any Phase 1 area but only for your own active reservation during its valid check-in window. This is a <strong>demo simulation</strong>: it does not prove that you are at the booked chair. The final proposed system still requires seat-specific QR labels.
+                Use the <strong>shared demo QR</strong> supplied by the presenters. It works only for your own active reservation within the check-in window. This is a simulation, not proof of seat location.
               </Notice>
               <div className="method-tabs" role="tablist" aria-label="Check-in method">
                 {linkToken && <button type="button" role="tab" aria-selected={method === 'link'} onClick={() => setMethod('link')}><ScanLine aria-hidden="true" />Scanned link</button>}
@@ -136,7 +136,7 @@ export default function CheckIn() {
                 <form className="stack" onSubmit={(e) => { e.preventDefault(); submit({ seatNumber, method: 'MANUAL' }); }}>
                   <Notice tone="warn" title="Fallback only.">
                     Seat-number entry works only for <strong>your own held booking</strong>, with the same seat, owner and time checks. It cannot start a walk-in
-                    session. Typing a number does not prove you are at the seat, so this method is logged separately (report S3, Section 6.5.1).
+                    session. Typing a number does not prove you are at the seat, so this method is logged separately.
                   </Notice>
                   <div className="field">
                     <label htmlFor="seatno">Seat number printed on the label</label>

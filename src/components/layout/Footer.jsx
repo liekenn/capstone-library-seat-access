@@ -8,8 +8,7 @@ export function Footer() {
           <div>
             <h4>Seat Access · Prototype</h4>
             <p>
-              Student-facing controlled prototype of <em>Concept 1: QR-Based Seat Reservation</em> from the Capstone Design
-              report <strong style={{ color: '#fff' }}>Library Seat Availability and User Access</strong> (Industrial Engineering, Group 3).
+              QR seat reservation prototype · Capstone Design, Industrial Engineering, Group 3.
             </p>
           </div>
           <div>
@@ -26,9 +25,9 @@ export function Footer() {
             <h4>Learn</h4>
             <ul>
               <li><Link to="/how-it-works">How It Works</Link></li>
-              <li><Link to="/rules">Rules &amp; Parameters</Link></li>
-              <li><Link to="/about">About &amp; Disclaimer</Link></li>
-              <li><Link to="/help">Desk-assisted access</Link></li>
+              <li><Link to="/rules">Rules</Link></li>
+              <li><Link to="/about">About</Link></li>
+              <li><Link to="/help">Desk help</Link></li>
             </ul>
           </div>
           <div>
@@ -39,9 +38,9 @@ export function Footer() {
           </div>
         </div>
         <div className="footer-legal">
-          <span>Academic prototype only. Seat statuses are a simulated fixture, not live library occupancy. Demo student sessions are not university authentication.</span>
-          <span>Not an official President University or Adam Kurniawan Library service. Rules shown are proposed design parameters, not approved library policy.</span>
-          <span>Homepage photograph: Adam Kurniawan Library official website. Republication permission not confirmed – see About.</span>
+          <span>Academic prototype. Simulated seat data, not live occupancy. Demo sessions are not university authentication.</span>
+          <span>Not an official university or library service. Rules are proposed, not approved library policy.</span>
+          <span>Photo: Adam Kurniawan Library official website. Permission pending – see About.</span>
         </div>
       </div>
     </footer>

@@ -36,7 +36,7 @@ export default function ReportProblem() {
   return (
     <div className="container page">
       <header className="page-head">
-        <span className="eyebrow"><span className="screen-code">S4</span> Report a problem</span>
+        <span className="eyebrow">Report a problem</span>
         <h1>Report a problem</h1>
         <p className="lead">Tell us what is wrong with a seat. The seat is set to UNKNOWN, it stops being offered, and a case waits for staff verification.</p>
       </header>
@@ -55,8 +55,8 @@ export default function ReportProblem() {
                     <li>The seat status is now UNKNOWN and the seat is not offered to anyone.</li>
                     {result.disputedBookingId && <li>Your booking {result.disputedBookingId} is now DISPUTED, so you can choose another seat.</li>}
                     {reason === 'CANNOT_SCAN' && <li>Your booking is unchanged. You can still use the seat-number fallback on the check-in screen.</li>}
-                    <li>Library staff would verify the seat and record the result. <strong>This prototype has no staff console</strong>, so the case stays pending – it is never marked as resolved automatically.</li>
-                  </ul>
+                    <li></li>
+                  </ul><strong>This prototype has no staff console</strong>. The case stays pending and is not resolved automatically.
                 </div>
                 {result.alternatives?.length > 0 && (
                   <div className="stack" style={{ gap: 8 }}>
