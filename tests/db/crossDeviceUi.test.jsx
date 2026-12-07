@@ -8,7 +8,7 @@
  * manual guide in docs/CROSS-DEVICE-TESTING.md. Skipped when TEST_DATABASE_URL is not set.
  */
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { cleanup, render, screen, waitFor, within } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
 import { DemoProvider } from '../../src/hooks/useDemo.jsx';
@@ -57,6 +57,13 @@ describe.skipIf(!hasDb)('Cross-device journey through the UI (online adapter, lo
     // Laptop: S2 → demo session → reserve.
     const L = mount(laptop, '/seat/ML-IND-017');
     await user.click(await L.q.findByRole('button', { name: /Continue as Demo Student A/ }, T));
+
+    // The database test clock starts at 10:00 WIB.
+    // Explicitly select that time so QR check-in is valid immediately.
+    fireEvent.change(await L.q.findByLabelText('Start time', {}, T), {
+      target: { value: '10:00' },
+    });
+
     await user.click(await L.q.findByRole('button', { name: 'Reserve this seat' }, T));
     expect(await L.q.findByText('BK-0401', {}, T)).toBeInTheDocument();
 
