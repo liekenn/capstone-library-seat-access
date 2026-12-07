@@ -173,7 +173,19 @@ export default function SeatDetail() {
               <StudentGate purpose="reserve">
                 <div className="stack">
                   <div className="field">
-                    <label htmlFor="start">Start time</label>
+                    <label htmlFor="start">Start time · WIB</label>
+                    {state.demoPractice && (
+                      <div className="row" style={{ marginBottom: 10, gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>
+                        <button
+                          type="button"
+                          className={`btn btn-sm ${startChoice === null ? 'btn-primary' : 'btn-outline'}`}
+                          onClick={() => setStartChoice(null)}
+                        >
+                          Start now ({formatTime(now)} WIB)
+                        </button>
+                        <span className="tiny muted">{startChoice === null ? 'Selected: start immediately' : `Custom time · current WIB is ${formatTime(now)}`}</span>
+                      </div>
+                    )}
                     <input
                       id="start"
                       type="time"
@@ -184,7 +196,7 @@ export default function SeatDetail() {
                       disabled={!options.length}
                       aria-describedby="start-help"
                     />
-                    <span className="hint" id="start-help">{state.demoPractice ? "Practice Mode: defaults to Now. Any minute up to 60 minutes ahead is allowed; the same demo QR can be scanned immediately (academic simulation only)." : "Choose any minute up to 60 minutes ahead before library closing. The 15-minute arrival grace begins at the reserved time."}</span>
+                    <span className="hint" id="start-help">{state.demoPractice ? "Practice Mode is open 24/7. Tap Start now to book immediately, or enter a future WIB time within 60 minutes. Past times are not bookable. The shared QR can be scanned after booking (academic simulation only)." : "Choose any minute up to 60 minutes ahead before library closing. The 15-minute arrival grace begins at the reserved time."}</span>
                   </div>
                   {dry && !dry.ok && (
                     <div className="blocked-reason" role="status">

@@ -112,7 +112,9 @@ export function reserve(prev, { sessionId, seatId, startAt }, now) {
   }
   if (!isOpen(now, state.calendar, state.demoPractice)) return fail(prev, 'CLOSED', 'The library is closed now, so no hold can be placed.');
   if (start < now - MINUTE || start > now + value('bookingHorizonMs') || start >= closingAt(now, state.calendar, state.demoPractice)) {
-    return fail(prev, 'START_OUT_OF_RANGE', 'Choose a start time between now and the booking horizon, before closing time.');
+    return fail(prev, 'START_OUT_OF_RANGE', state.demoPractice
+      ? `Current demo time is ${formatTime(now)} WIB. Tap Start now, or choose a future WIB time within 60 minutes. Past times cannot be booked.`
+      : 'Choose a start time between now and the booking horizon, before closing time.');
   }
 
   const mine = activeBookingForSession(state, sessionId);

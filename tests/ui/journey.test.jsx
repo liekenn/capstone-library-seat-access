@@ -37,11 +37,11 @@ describe('T15 student interface journey', () => {
     expect(await screen.findByText('ML-PC-03', { selector: '.seat-id' }, T)).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: /Continue as Demo Student A/ }));
     // Immediate check-in scenario: select the current test minute.
-    fireEvent.change(screen.getByLabelText('Start time'), {
+    fireEvent.change(screen.getByLabelText(/Start time/i), {
       target: { value: '12:30' },
     });
     // Immediate check-in scenario: select the current test minute.
-    fireEvent.change(screen.getByLabelText('Start time'), {
+    fireEvent.change(screen.getByLabelText(/Start time/i), {
       target: { value: '12:30' },
     });
     await user.click(await screen.findByRole('button', { name: 'Reserve this seat' }, T));
