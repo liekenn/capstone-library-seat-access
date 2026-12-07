@@ -41,7 +41,7 @@ export default function SeatDetail() {
     return (
       <div className="container page">
         <Empty icon={SearchX} title={`Seat ${seatId} is not in the registry`} action={<Link className="btn btn-primary" to="/find">Back to Find a Seat</Link>}>
-          Seat IDs follow the scheme in report Table 6.7, for example ML-IND-017 or ML-G6-T2-4.
+          Example seat IDs: ML-IND-017 or ML-G6-T2-4.
         </Empty>
       </div>
     );
@@ -124,7 +124,7 @@ export default function SeatDetail() {
       <button type="button" className="btn btn-ghost btn-sm" onClick={() => navigate(-1)} style={{ marginBottom: 14 }}><ArrowLeft aria-hidden="true" />Back</button>
       <div className="seat-hero">
         <div>
-          <span className="eyebrow"><span className="screen-code">S2</span> Seat detail</span>
+          <span className="eyebrow">Seat detail</span>
           <div className="seat-id">{seat.seatId}</div>
           <p className="muted" style={{ margin: '8px 0 0' }}>
             {area.name} · {area.location}{seat.seatType ? ` · ${SEAT_TYPES[seat.seatType].long}` : ''}{seat.note ? ` · ${seat.note}` : ''}
@@ -158,7 +158,7 @@ export default function SeatDetail() {
                 ) : (
                   <>
                     <span className="booking-pill">No active booking</span>
-                    <p>No reservation record is holding this seat right now.</p>
+                    
                   </>
                 )}
               </div>
@@ -174,12 +174,12 @@ export default function SeatDetail() {
                 </ul>
                 <div className="row" style={{ marginTop: 12 }}>
                   <ProvenanceBadge provenance="REPORT_PROPOSED" />
-                  <Link to="/rules" className="small">All rules and their sources</Link>
+                  <Link to="/rules" className="small">View rules</Link>
                 </div>
               </div>
             ) : (
               <Notice tone="warn" title={seat.phase === PHASE.EXCLUDED ? 'Service computer – not a student seat.' : 'Phase 2 area – not reservable in Phase 1.'}>
-                {seat.phase === PHASE.EXCLUDED ? 'Service computers are excluded from the student seat count (Table 6.7).' : 'Phase 2 positions are status display and walk-in only until the pilot gate is passed (Table 6.8). There is no QR advance hold.'}
+                {seat.phase === PHASE.EXCLUDED ? 'Service computers are excluded from the student seat count.' : 'Phase 2 positions are walk-in only until the pilot gate is passed. QR reservations are not available.'}
               </Notice>
             )}
           </section>
@@ -203,7 +203,7 @@ export default function SeatDetail() {
                       disabled={!state.demoPractice && !options.length}
                       aria-describedby="start-help"
                     />
-                    <span className="hint" id="start-help">{state.demoPractice ? "Choose any HH:mm in WIB (00:00-23:59). No fixed 15-minute steps or 60-minute limit. A time already passed today means its next occurrence. Scan the shared demo QR within 30 seconds after booking or this demo reservation expires." : "Choose any minute up to 60 minutes ahead before library closing. The 15-minute arrival grace begins at the reserved time."}</span>
+                    <span className="hint" id="start-help">{state.demoPractice ? "Choose any time (WIB). A past time means its next occurrence. Scan the shared demo QR within 30 seconds after booking or the reservation expires." : "Choose any minute up to 60 minutes ahead before library closing. The 15-minute arrival grace begins at the reserved time."}</span>
                   </div>
                   {dry && !dry.ok && (
                     <div className="blocked-reason" role="status">

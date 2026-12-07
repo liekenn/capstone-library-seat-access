@@ -31,7 +31,7 @@ export default function MyBooking() {
       <header className="page-head">
         <span className="eyebrow">My Booking</span>
         <h1>My booking</h1>
-        <p className="lead">Your active hold or session, and every booking made in or opened on this demo session.</p>
+        <p className="lead">View your active booking, session and booking history.</p>
       </header>
       <StudentGate purpose="see your bookings">
         <div className="split">
@@ -113,8 +113,8 @@ export default function MyBooking() {
               ) : <p className="muted small" style={{ margin: 0 }}>Reminders and expiry notices for this session appear here.</p>}
             </div>
             {mode === 'online'
-              ? <Notice tone="info">Bookings are stored in the shared demo database. Every device that made or opened this booking sees the same state. Seat statuses are still a simulated fixture, not live occupancy.</Notice>
-              : <Notice tone="sim">Local demo mode: bookings are stored only in this browser. Another device or browser will not see them, and the demo cannot prevent conflicts between devices.</Notice>}
+              ? <Notice tone="info">Bookings are shared across devices that opened them. Seat data is simulated, not live occupancy.</Notice>
+              : <Notice tone="sim">Local demo: bookings stay in this browser. Cross-device sync and conflict protection are unavailable.</Notice>}
           </aside>
         </div>
       </StudentGate>

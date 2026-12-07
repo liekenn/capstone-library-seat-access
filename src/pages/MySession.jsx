@@ -87,7 +87,7 @@ export default function MySession() {
               <button type="button" className="btn btn-outline btn-lg" onClick={doRenew} disabled={Boolean(b.renewal)}><CirclePlus aria-hidden="true" />{b.renewal ? 'Renewal pending' : 'Request renewal'}</button>
             </div>
             <p className="small muted" style={{ marginTop: 12 }}>
-              Renewal requests are recorded as <strong>PENDING</strong>. The renewal priority rule is not approved (report T09, policy open), so the session is never extended automatically.
+              Renewal requests stay <strong>PENDING</strong> because the renewal rule is not approved. Sessions are not extended automatically.
             </p>
           </section>
         </div>
@@ -108,7 +108,7 @@ export default function MySession() {
             </ul>
             {pending > 0 && <p className="tiny muted">Sending…</p>}
             <div className="stack" style={{ gap: 8, marginTop: 6 }}>
-              <p className="small muted" style={{ margin: 0 }}>The banner at the top of every page is the main reminder. Device notifications are optional and may be blocked or dismissed by your browser.</p>
+              <p className="small muted" style={{ margin: 0 }}>In-app reminders stay visible. Optional device notifications depend on your browser settings.</p>
               {perm === 'default' && <button type="button" className="btn btn-outline btn-sm" onClick={async () => setPerm(await requestNotificationPermission())}>Allow device notifications</button>}
               {perm === 'granted' && <span className="badge badge-confirmed">Device notifications allowed</span>}
               {perm === 'denied' && <span className="badge badge-proposed">Device notifications blocked – in-app banner only</span>}

@@ -39,9 +39,9 @@ export default function FindSeat() {
   return (
     <div className="container page">
       <header className="page-head">
-        <span className="eyebrow"><span className="screen-code">S1</span> Find a seat</span>
+        <span className="eyebrow">Find a seat</span>
         <h1>Find a seat</h1>
-        <p className="lead">Choose a seat type and an area. Counts are grouped by physical status, and every figure shows when it was last verified.</p>
+        <p className="lead">Choose a seat type and area. Counts show seat status and the latest verification time.</p>
       </header>
 
       <SystemNotices />
@@ -60,14 +60,14 @@ export default function FindSeat() {
               );
             })}
           </div>
-          <SimBadge>Simulated verified fixture – not live occupancy</SimBadge>
+          <SimBadge>Simulated seat data – not live occupancy</SimBadge>
         </div>
         <div className="toolbar-row">
           <label className="toggle">
             <input type="checkbox" checked={onlyFree} onChange={(e) => update({ free: e.target.checked ? '1' : null })} />
             Show free seats only
           </label>
-          <Link to="/help" className="btn btn-ghost btn-sm"><LifeBuoy aria-hidden="true" />I cannot use a phone: desk help</Link>
+          <Link to="/help" className="btn btn-ghost btn-sm"><LifeBuoy aria-hidden="true" />Desk help</Link>
         </div>
       </div>
 
@@ -110,7 +110,7 @@ export default function FindSeat() {
 
       <section style={{ marginTop: 32 }} aria-labelledby="p2-title">
         <h2 id="p2-title" style={{ fontSize: '1.35rem' }}>Other areas (not in the Phase 1 pilot)</h2>
-        <p className="muted">These areas are in the registry so totals reconcile (199 records), but they cannot be reserved with QR in Phase 1. Their status is not audited in this prototype, so it is shown as UNKNOWN.</p>
+        <p className="muted">These areas cannot be reserved in Phase 1. Their status is not verified in this prototype and is shown as UNKNOWN.</p>
         <div className="table-wrap">
           <table className="table">
             <thead><tr><th>Area</th><th>Location</th><th>Positions</th><th>Access in Phase 1</th><th>Status shown</th></tr></thead>
