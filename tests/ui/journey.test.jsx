@@ -1,5 +1,5 @@
 import { describe, expect, it, beforeAll } from 'vitest';
-import { render, screen, within } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
 import { DemoProvider } from '../../src/hooks/useDemo.jsx';
@@ -36,6 +36,14 @@ describe('T15 student interface journey', () => {
     // S2: seat detail requires a demo session, then reserve.
     expect(await screen.findByText('ML-PC-03', { selector: '.seat-id' }, T)).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: /Continue as Demo Student A/ }));
+    // Immediate check-in scenario: select the current test minute.
+    fireEvent.change(screen.getByLabelText('Start time'), {
+      target: { value: '12:30' },
+    });
+    // Immediate check-in scenario: select the current test minute.
+    fireEvent.change(screen.getByLabelText('Start time'), {
+      target: { value: '12:30' },
+    });
     await user.click(await screen.findByRole('button', { name: 'Reserve this seat' }, T));
     expect(await screen.findByText('BK-0401', {}, T)).toBeInTheDocument();
     expect(screen.getByText(/12:45 WIB \(15-minute arrival grace\)/)).toBeInTheDocument();

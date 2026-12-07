@@ -5,6 +5,7 @@ import {
 } from '../../src/domain/engine.js';
 import { transition } from '../../src/domain/bookingMachine.js';
 import { effectiveStatus } from '../../src/domain/seatStatus.js';
+import { parseLibraryClock, nextMinuteClock } from '../../src/domain/time.js';
 import { seatById } from '../../src/data/registry.js';
 import { BOOKING, PHYSICAL } from '../../src/domain/constants.js';
 
@@ -51,11 +52,19 @@ describe('reservation guards', () => {
     const { s } = setup();
     expect(reserve(s, { sessionId: 'someone-else', seatId: 'ML-PC-03' }, T0).code).toBe('NO_SESSION');
   });
-  it('offers start-time options only while open, in 15-minute steps', () => {
+  it('offers start-time options only while open, with 1-minute precision', () => {
     const opts = startOptions(T0 + 2 * MIN);
     expect(opts[0].label).toMatch(/^Now/);
-    expect(opts.length).toBe(5);
+    expect(opts.length).toBe(61);
+    expect(opts[1].label).toBe('12:33');
     expect(startOptions(Date.UTC(2026, 11, 12, 5, 30))).toEqual([]);
+  });
+  it('accepts a start time with arbitrary minute precision (not rounded to 15 minutes)', () => {
+    const { s, A } = setup();
+    const res = reserve(s, { sessionId: A, seatId: 'ML-PC-03', startAt: T0 + MIN }, T0);
+    expect(res.ok).toBe(true);
+    expect(res.booking.startAt).toBe(T0 + MIN);
+    expect(res.booking.graceDeadline).toBe(T0 + 16 * MIN);
   });
 });
 
@@ -143,5 +152,18 @@ describe('renewal and reports', () => {
   it('Phase 2 seats are always UNKNOWN in this prototype', () => {
     const { s } = setup();
     expect(effectiveStatus(s, 'ML-SOF-S1-1', T0).status).toBe(PHYSICAL.UNKNOWN);
+  });
+});
+
+
+describe('custom WIB time entry', () => {
+  it('parses HH:mm in WIB regardless of a visitor device timezone', () => {
+    expect(parseLibraryClock('12:31', T0)).toBe(T0 + MIN);
+    expect(nextMinuteClock(T0 + 25_000)).toBe('12:31');
+  });
+  it('refuses malformed HH:mm rather than creating an unexpected booking', () => {
+    expect(Number.isNaN(parseLibraryClock('', T0))).toBe(true);
+    expect(Number.isNaN(parseLibraryClock('25:89', T0))).toBe(true);
+    expect(Number.isNaN(parseLibraryClock('12:3', T0))).toBe(true);
   });
 });

@@ -6,3 +6,6 @@ tests/results
 .env
 .env.local
 .env.*.local
+
+# Keep exported physical seat QR tokens outside public GitHub.
+private-labels/

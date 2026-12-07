@@ -331,3 +331,13 @@
 .sync-chip.error .dot, .sync-chip.local .dot { background: var(--danger-700); }
 .local-mode-bar { background: var(--danger-50); color: var(--danger-700); border-bottom: 1px solid #f1c9c9; font-size: 0.82rem; padding: 6px 16px; text-align: center; }
 .handoff-linked > span { display: inline-flex; align-items: center; gap: 6px; }
+
+
+/* Camera repair: the preview is visible before scanner.start() resolves. */
+.scanner[data-camera-state="starting"] .scanner-msg-loading {
+  background: rgba(8, 20, 40, 0.72);
+  border-radius: 16px;
+  padding: 16px;
+}
+.scanner[data-camera-state="scanning"] video,
+.scanner[data-camera-state="starting"] video { visibility: visible; opacity: 1; }

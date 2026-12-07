@@ -9,7 +9,7 @@ import { reserve, startOptions } from '../domain/engine.js';
 import { HandoffPanel } from '../components/handoff/HandoffPanel.jsx';
 import { EVIDENCE, PHYSICAL_LABEL } from '../domain/constants.js';
 import { POLICY } from '../config/policy.js';
-import { formatDateTime, formatTime } from '../domain/time.js';
+import { formatDateTime, formatTime, nextMinuteClock, parseLibraryClock } from '../domain/time.js';
 import { StatusPill, BookingPill } from '../components/ui/StatusPill.jsx';
 import { ProvenanceBadge } from '../components/ui/Badges.jsx';
 import { Notice } from '../components/ui/Notice.jsx';
@@ -33,7 +33,7 @@ export default function SeatDetail() {
   const navigate = useNavigate();
   const { state, now, sessionId, actions, pushToast } = useDemo();
   const seat = seatById(seatId);
-  const [startChoice, setStartChoice] = useState('now');
+  const [startChoice, setStartChoice] = useState(null);
   const [busy, setBusy] = useState(false);
   const [confirmed, setConfirmed] = useState(null);
 
@@ -52,13 +52,21 @@ export default function SeatDetail() {
   const activeOnSeat = activeBookingForSeat(state, seat.seatId);
   const isPilot = seat.phase === PHASE.ONE;
   const options = startOptions(now, state.calendar);
-  const startAt = startChoice === 'now' ? now : Number(startChoice);
-  // Dry run with the same engine the button uses, so the reason shown is the reason enforced.
-  const dry = isPilot && sessionId ? reserve(state, { sessionId, seatId: seat.seatId, startAt }, now) : null;
+  // The input represents the LIBRARY's WIB time even if the visitor is abroad.
+  // Until the user edits it, the default advances to the next minute.
+  const selectedClock = startChoice === null ? nextMinuteClock(now) : startChoice;
+  const startAt = parseLibraryClock(selectedClock, now);
+  // Dry run with the same rules enforced by the database at submit time.
+  const dry = isPilot && sessionId
+    ? (Number.isFinite(startAt)
+      ? reserve(state, { sessionId, seatId: seat.seatId, startAt }, now)
+      : { ok: false, code: 'INVALID_TIME', message: 'Enter a valid start time (HH:mm).' })
+    : null;
 
   const doReserve = async () => {
+    if (!dry?.ok) return;
     setBusy(true);
-    const res = await actions.reserve({ seatId: seat.seatId, startAt: startChoice === 'now' ? null : Number(startChoice) });
+    const res = await actions.reserve({ seatId: seat.seatId, startAt });
     setBusy(false);
     if (res.ok) {
       setConfirmed(res.booking);
@@ -166,10 +174,17 @@ export default function SeatDetail() {
                 <div className="stack">
                   <div className="field">
                     <label htmlFor="start">Start time</label>
-                    <select id="start" className="input" value={startChoice} onChange={(e) => setStartChoice(e.target.value)} disabled={!options.length}>
-                      {options.length ? options.map((o, i) => <option key={o.label} value={i === 0 ? 'now' : o.value}>{o.label}</option>) : <option>Library closed</option>}
-                    </select>
-                    <span className="hint">Same day, up to 60 minutes ahead (demo assumption). The 15-minute clock starts at the start time, not when you book.</span>
+                    <input
+                      id="start"
+                      type="time"
+                      step="60"
+                      className="input"
+                      value={selectedClock}
+                      onChange={(e) => setStartChoice(e.target.value)}
+                      disabled={!options.length}
+                      aria-describedby="start-help"
+                    />
+                    <span className="hint" id="start-help">Choose any minute, e.g. 17:29. Same-day start times can be up to 60 minutes ahead and must be before library closing. The 15-minute check-in clock starts at your chosen time.</span>
                   </div>
                   {dry && !dry.ok && (
                     <div className="blocked-reason" role="status">

@@ -65,9 +65,9 @@ export const POLICY = {
     source: 'Not specified in report',
   },
   startStepMs: {
-    value: 15 * MIN,
-    label: 'Start-time options',
-    display: 'Now, or in 15-minute steps',
+    value: 1 * MIN,
+    label: 'Start-time precision',
+    display: 'Any minute (HH:mm WIB)',
     provenance: 'DEMO_ASSUMPTION',
     source: 'Not specified in report',
   },

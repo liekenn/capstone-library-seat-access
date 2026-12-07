@@ -85,3 +85,18 @@ export function formatAge(ms) {
   const h = Math.floor(m / 60);
   return `${h} h ${m % 60} min ago`;
 }
+
+
+/** Convert an HH:mm clock in the library's WIB timezone to today's epoch milliseconds.
+ * Invalid or empty inputs produce NaN, never an unintended current-time booking.
+ */
+export function parseLibraryClock(clock, now) {
+  if (typeof clock !== 'string' || !/^([01]\d|2[0-3]):[0-5]\d$/.test(clock)) return NaN;
+  const [hh, mm] = clock.split(':').map(Number);
+  return libParts(now).dayStartMs + (hh * 60 + mm) * MINUTE;
+}
+
+/** One minute after the current minute (avoids already-past default start times). */
+export function nextMinuteClock(now) {
+  return formatTime(Math.floor(now / MINUTE) * MINUTE + MINUTE);
+}

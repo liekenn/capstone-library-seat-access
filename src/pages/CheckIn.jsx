@@ -73,7 +73,7 @@ export default function CheckIn() {
       <header className="page-head">
         <span className="eyebrow"><span className="screen-code">S3</span> Check in at seat</span>
         <h1>Check in at your seat</h1>
-        <p className="lead">Scan the QR label on the seat. The system checks your demo session, your active booking, the seat and the time window together.</p>
+        <p className="lead">Scan the QR label <strong>on the physical seat</strong> you booked. The system verifies your session, booking, seat token and check-in time. The separate booking-handoff QR only opens a booking on another device; it cannot check you in.</p>
       </header>
       <SystemNotices />
 
@@ -85,6 +85,9 @@ export default function CheckIn() {
                 <h2 id="scan-title" className="card-title">Scan the seat label</h2>
                 {method === 'demo' && <SimBadge>Demo scan – simulates the camera</SimBadge>}
               </div>
+              <Notice tone="info" title="Which QR should I scan?">
+                Scan the <strong>seat-specific QR attached to your chair or workstation</strong>, not the temporary booking handoff QR. During a supervised demo, the project presenter can <Link to="/demo/labels">print a seat QR label</Link> for the selected seat. No physical labels should be installed in the library without approval.
+              </Notice>
               <div className="method-tabs" role="tablist" aria-label="Check-in method">
                 {linkToken && <button type="button" role="tab" aria-selected={method === 'link'} onClick={() => setMethod('link')}><ScanLine aria-hidden="true" />Scanned link</button>}
                 <button type="button" role="tab" aria-selected={method === 'camera'} onClick={() => setMethod('camera')}><Camera aria-hidden="true" />Camera</button>

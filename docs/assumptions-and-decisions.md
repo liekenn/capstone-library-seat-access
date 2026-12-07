@@ -24,7 +24,7 @@ Demo assumptions are kept separate from the report's requirements and are config
 | Parameter | Value | Why |
 |---|---|---|
 | Freshness limit | 20 minutes | Table 6.2 requires a limit but leaves it uncalibrated. |
-| Booking horizon | Same day, now to +60 min, 15-min steps | Not specified. |
+| Booking horizon | Same day, now to +60 min; custom HH:mm at one-minute precision | Not specified. |
 | Early check-in | Not allowed before the start time | Section 5.2.1 only says early booking must not start the grace clock. |
 | Session end | min(check-in + 3 h, closing time) | Table 6.10 closes all sessions at closing. |
 | One active booking per session | HELD or CHECKED_IN | Implements “reject duplicate/conflicting holds”. |
