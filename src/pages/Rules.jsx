@@ -2,7 +2,6 @@ import { OPENING_HOURS, POLICY, PROVENANCE } from '../config/policy.js';
 import { PHASE1_AREAS, SEAT_TYPES } from '../data/areas.js';
 import { ProvenanceBadge } from '../components/ui/Badges.jsx';
 import { Notice } from '../components/ui/Notice.jsx';
-
 export default function Rules() {
   return (
     <div className="container page">
@@ -23,18 +22,17 @@ export default function Rules() {
         </div>
         <div className="table-wrap">
           <table className="table">
-            <thead><tr><th>Rule</th><th>Value used</th><th>Status</th><th>Source</th></tr></thead>
+            <thead><tr><th>Rule</th><th>Value used</th><th>Status</th></tr></thead>
             <tbody>
-              <tr><td><strong>Opening hours</strong></td><td>{OPENING_HOURS.term.label}; {OPENING_HOURS.break.label}. {OPENING_HOURS.closedNote}.</td><td><ProvenanceBadge provenance={OPENING_HOURS.provenance} /></td><td>{OPENING_HOURS.source}</td></tr>
+              <tr><td><strong>Opening hours</strong></td><td>{OPENING_HOURS.term.label}; {OPENING_HOURS.break.label}. {OPENING_HOURS.closedNote}.</td><td><ProvenanceBadge provenance={OPENING_HOURS.provenance} /></td></tr>
               {Object.entries(POLICY).map(([k, p]) => (
-                <tr key={k}><td><strong>{p.label}</strong></td><td>{p.display}</td><td><ProvenanceBadge provenance={p.provenance} /></td><td>{p.source}</td></tr>
+                <tr key={k}><td><strong>{p.label}</strong></td><td>{p.display}</td><td><ProvenanceBadge provenance={p.provenance} /></td></tr>
               ))}
-              <tr><td><strong>One active booking per student session</strong></td><td>A second hold is refused while one is HELD or CHECKED_IN</td><td><ProvenanceBadge provenance="DEMO_ASSUMPTION" /></td><td>Implements “reject duplicate/conflicting holds” (Table 6.1, T01)</td></tr>
-              <tr><td><strong>Cancellation</strong></td><td>Seat becomes UNKNOWN until verified</td><td><ProvenanceBadge provenance="DEMO_ASSUMPTION" /></td><td>Conservative reading of Table 6.1 fail-safe responses</td></tr>
+              <tr><td><strong>One active booking per student session</strong></td><td>A second hold is refused while one is HELD or CHECKED_IN</td><td><ProvenanceBadge provenance="DEMO_ASSUMPTION" /></td></tr>
+              <tr><td><strong>Cancellation</strong></td><td>Seat becomes UNKNOWN until verified</td><td><ProvenanceBadge provenance="DEMO_ASSUMPTION" /></td></tr>
             </tbody>
           </table>
         </div>
-
         <section>
           <h2>Phase 1 capacity and advance-hold caps</h2>
           <p className="muted">Report Table 6.8. Counts are library-reported and team-confirmed; usable seats are not yet audited (Table 6.7A).</p>
@@ -48,7 +46,6 @@ export default function Rules() {
             </table>
           </div>
         </section>
-
         <div className="grid-2">
           <Notice tone="warn" title="Not decided yet, so not enforced:">
             the rule and time limit for belongings left on a seat (OI-3, T08); the renewal priority rule (T09); role-based access to incident logs (T10);
