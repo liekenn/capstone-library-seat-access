@@ -82,14 +82,14 @@ describe('T15 student interface journey', () => {
     await user.click(await screen.findByRole('radio', { name: /occupied by someone else/ }, T));
     await user.click(screen.getByRole('button', { name: /Send report/ }));
     expect(await screen.findByRole('heading', { name: /INC-0001 · Pending Staff Verification/ }, T)).toBeInTheDocument();
-    expect(screen.getByText(/This prototype has no staff console/)).toBeInTheDocument();
+    expect(screen.getByText(/Staff console unavailable/)).toBeInTheDocument();
     expect(screen.queryByText(/resolved by staff/i)).not.toBeInTheDocument();
   });
 
   it('homepage shows the library photo and the prototype disclaimer', async () => {
     renderAt('/');
     expect(screen.getByRole('img', { name: /Adam Kurniawan Library/ })).toBeInTheDocument();
-    expect(screen.getAllByText(/Not an official President University/).length).toBeGreaterThan(0);
-    expect(screen.getByText(/permission pending/)).toBeInTheDocument();
+    expect(screen.getByText(/No real reservations/)).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /^credit$/i })).toBeInTheDocument();
   });
 });

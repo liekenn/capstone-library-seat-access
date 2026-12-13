@@ -7,8 +7,7 @@ export function ProtoBar() {
   return (
     <>
       <div className="proto-bar" role="note">
-        <strong>Academic prototype</strong> · Capstone Group 3 · Simulated seat data and anonymous demo sessions only. Not an official
-        President University or library booking service. <Link to="/about">Read the disclaimer</Link>{' '}
+        <strong>Academic demo</strong> · Simulated seat data · No real reservations. <Link to="/about">About</Link>{' '}
         <SyncStatus />
       </div>
       {mode !== 'online' && (

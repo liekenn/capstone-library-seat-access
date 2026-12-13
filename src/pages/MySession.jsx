@@ -13,7 +13,6 @@ import { BookingPill } from '../components/ui/StatusPill.jsx';
 import { Empty } from '../components/ui/Empty.jsx';
 import { Notice } from '../components/ui/Notice.jsx';
 import { Dialog } from '../components/ui/Dialog.jsx';
-import { ProvenanceBadge } from '../components/ui/Badges.jsx';
 
 export default function MySession() {
   const { state, now, sessionId, actions, pushToast } = useDemo();
@@ -87,7 +86,7 @@ export default function MySession() {
               <button type="button" className="btn btn-outline btn-lg" onClick={doRenew} disabled={Boolean(b.renewal)}><CirclePlus aria-hidden="true" />{b.renewal ? 'Renewal pending' : 'Request renewal'}</button>
             </div>
             <p className="small muted" style={{ marginTop: 12 }}>
-              Renewal requests stay <strong>PENDING</strong> because the renewal rule is not approved. Sessions are not extended automatically.
+              Renewal requests remain <strong>PENDING</strong>; sessions are not extended automatically.
             </p>
           </section>
         </div>
@@ -95,7 +94,6 @@ export default function MySession() {
           <section className="card card-pad" aria-labelledby="rem-title">
             <div className="row-between" style={{ marginBottom: 12 }}>
               <h2 id="rem-title" className="card-title"><Bell size={18} style={{ display: 'inline', verticalAlign: '-3px', marginRight: 6 }} aria-hidden="true" />Reminders</h2>
-              <ProvenanceBadge provenance="REPORT_PROPOSED" />
             </div>
             <ul className="timeline">
               {schedule.map((r) => (

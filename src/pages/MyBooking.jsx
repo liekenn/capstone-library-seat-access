@@ -14,7 +14,7 @@ import { Dialog } from '../components/ui/Dialog.jsx';
 import { HandoffPanel } from '../components/handoff/HandoffPanel.jsx';
 
 export default function MyBooking() {
-  const { state, now, sessionId, actions, pushToast, mode } = useDemo();
+  const { state, now, sessionId, actions, pushToast } = useDemo();
   const [confirmCancel, setConfirmCancel] = useState(false);
   const mine = sessionId ? activeBookingForSession(state, sessionId) : null;
   const history = state.bookings.filter((b) => b.sessionId === sessionId).slice().reverse();
@@ -113,9 +113,7 @@ export default function MyBooking() {
                 </ul>
               ) : <p className="muted small" style={{ margin: 0 }}>Reminders and expiry notices for this session appear here.</p>}
             </div>
-            {mode === 'online'
-              ? <Notice tone="info">Bookings are shared across devices that opened them. Seat data is simulated, not live occupancy.</Notice>
-              : <Notice tone="sim">Local demo: bookings stay in this browser. Cross-device sync and conflict protection are unavailable.</Notice>}
+            
           </aside>
         </div>
       </StudentGate>

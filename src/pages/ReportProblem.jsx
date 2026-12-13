@@ -55,8 +55,8 @@ export default function ReportProblem() {
                     <li>The seat status is now UNKNOWN and the seat is not offered to anyone.</li>
                     {result.disputedBookingId && <li>Your booking {result.disputedBookingId} is now DISPUTED, so you can choose another seat.</li>}
                     {reason === 'CANNOT_SCAN' && <li>Your booking is unchanged. You can still use the seat-number fallback on the check-in screen.</li>}
-                    <li></li>
-                  </ul><strong>This prototype has no staff console</strong>. The case stays pending and is not resolved automatically.
+                    <li>Staff console unavailable. This case remains pending until verification.</li>
+                  </ul>
                 </div>
                 {result.alternatives?.length > 0 && (
                   <div className="stack" style={{ gap: 8 }}>
@@ -77,7 +77,7 @@ export default function ReportProblem() {
                     <option value="">Select a Phase 1 seat…</option>
                     {PHASE1_SEATS.map((s) => <option key={s.seatId} value={s.seatId}>{s.seatId}{mine?.seatId === s.seatId ? ' (your booking)' : ''}</option>)}
                   </select>
-                  {seat && seat.phase !== PHASE.ONE && <span className="hint">Only Phase 1 seats can be reported in this prototype.</span>}
+                  {seat && seat.phase !== PHASE.ONE && <span className="hint">Only Phase 1 seats can be reported.</span>}
                 </div>
                 <fieldset className="field" style={{ border: 0, padding: 0, margin: 0 }}>
                   <legend className="label" style={{ marginBottom: 8 }}>Reason</legend>

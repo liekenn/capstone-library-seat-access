@@ -11,7 +11,6 @@ import { EVIDENCE, PHYSICAL_LABEL } from '../domain/constants.js';
 import { POLICY } from '../config/policy.js';
 import { formatDateTime, formatTime, nextMinuteClock, parseLibraryClock } from '../domain/time.js';
 import { StatusPill, BookingPill } from '../components/ui/StatusPill.jsx';
-import { ProvenanceBadge } from '../components/ui/Badges.jsx';
 import { Notice } from '../components/ui/Notice.jsx';
 import { Empty } from '../components/ui/Empty.jsx';
 import { FreshnessStamp } from '../components/seats/FreshnessStamp.jsx';
@@ -179,7 +178,6 @@ export default function SeatDetail() {
                   <li>One active booking per student session. Expiry or checkout never marks the seat AVAILABLE by itself.</li>
                 </ul>
                 <div className="row" style={{ marginTop: 12 }}>
-                  <ProvenanceBadge provenance="REPORT_PROPOSED" />
                   <Link to="/rules" className="small">View rules</Link>
                 </div>
               </div>

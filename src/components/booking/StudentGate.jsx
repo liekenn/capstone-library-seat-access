@@ -20,11 +20,7 @@ export function StudentGate({ children, purpose = 'continue' }) {
     <div className="card card-pad gate">
       <div className="gate-icon"><CircleUserRound aria-hidden="true" /></div>
       <h3>Choose a demo student session to {purpose}</h3>
-      <p className="muted">
-        The report binds every booking to a signed-in user. This prototype uses clearly labelled demo sessions instead –
-        no NIM, password, campus account or personal data. <strong>A demo session is not university authentication.</strong>
-        {mode === 'online' && ' This device gets its own anonymous session; to use a booking made on another device, scan its handoff QR.'}
-      </p>
+      <p className="muted">No campus login required.{mode === 'online' && ' Use a handoff QR to open a booking from another device.'}</p>
       <div className="row">
         {DEMO_STUDENTS.map((k) => (
           <button key={k} type="button" className="btn btn-primary" disabled={busy} onClick={() => choose(k)}>

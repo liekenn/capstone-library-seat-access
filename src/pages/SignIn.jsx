@@ -30,12 +30,7 @@ export default function SignIn() {
       <header className="page-head">
         <span className="eyebrow">Demo student session</span>
         <h1>Choose who you are in this demo</h1>
-        <p className="lead">
-          Every booking is bound to the session that made it, and check-in only works for that session (or a device it handed the booking to).
-          {mode === 'online'
-            ? ' Each browser or phone is its own anonymous session. Use a second device or a private window as another student to test wrong-user and duplicate-booking cases.'
-            : ' Switch between students to test wrong-user and duplicate-booking cases.'}
-        </p>
+        <p className="lead">Choose a student session to reserve a seat and manage your bookings.</p>
       </header>
       <div className="student-cards">
         {DEMO_STUDENTS.map((k) => {
@@ -60,11 +55,7 @@ export default function SignIn() {
       )}
       {error && <div style={{ marginTop: 16 }}><Notice tone="danger" title="Demo session not started.">{error}</Notice></div>}
       <div className="stack" style={{ marginTop: 28 }}>
-        <Notice tone="warn" title="A demo session is not university authentication.">
-          There is no NIM, password, PIN, campus account or personal data here.{mode === 'online' ? ' The session is an anonymous Supabase sign-in that only links bookings to this device.' : ' The random session ID only links bookings to a test user.'}{' '}
-          It lets the report&rsquo;s user–booking–seat check be demonstrated (Table 6.1, Section 6.5.1). The report expects real sign-in only after
-          IT and privacy approval (OI-4, OI-8).
-        </Notice>
+        <p className="small muted">No campus login or personal details required.</p>
         {mode !== 'online' && <Notice tone="info">The chosen student is remembered per browser tab, so you can open two tabs as Student A and Student B.</Notice>}
         {student && <div><button type="button" className="btn btn-outline" onClick={() => (mode === 'online' && myActive ? setPending('LEAVE') : signOut())}>Leave demo session</button></div>}
       </div>
