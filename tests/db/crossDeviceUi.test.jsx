@@ -64,6 +64,8 @@ describe.skipIf(!hasDb)('Cross-device journey through the UI (online adapter, lo
       target: { value: '10:00' },
     });
 
+    fireEvent.change(await L.q.findByLabelText(/Reason for reservation/i, {}, T), { target: { value: 'Studying for an exam' } });
+    await user.click(L.q.getByRole('checkbox', { name: /I agree to use the seat/i }));
     await user.click(await L.q.findByRole('button', { name: 'Reserve this seat' }, T));
     expect(await L.q.findByText('BK-0401', {}, T)).toBeInTheDocument();
 
@@ -121,7 +123,7 @@ describe.skipIf(!hasDb)('Cross-device journey through the UI (online adapter, lo
     const dev = device(db);
     devices.push(dev);
     await dev.backend.signIn('C');
-    const r = await dev.backend.actions.reserve({ seatId: 'ML-CUB-C3-B', startAt: null });
+    const r = await dev.backend.actions.reserve({ seatId: 'ML-CUB-C3-B', startAt: null, reservationReason: 'Reading academic references', rulesAccepted: true });
     expect(r.code).toBe('HELD');
     // Simulate reload: a new adapter on the same auth session.
     const reloaded = createOnlineBackend({ client: dev.sb });

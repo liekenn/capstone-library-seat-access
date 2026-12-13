@@ -34,6 +34,11 @@ export default function SeatDetail() {
   const { state, now, sessionId, actions, pushToast } = useDemo();
   const seat = seatById(seatId);
   const [startChoice, setStartChoice] = useState(null);
+  const [reasonDraft, setReasonDraft] = useState(null);
+  const sameDraft = reasonDraft?.seatId === seatId && reasonDraft?.sessionId === sessionId;
+  const reservationReason = sameDraft ? reasonDraft.text : '';
+  const rulesAccepted = sameDraft ? reasonDraft.accepted : false;
+  const validReason = reservationReason.trim().length > 0 && reservationReason.length <= 200;
   const [busy, setBusy] = useState(false);
   const [confirmed, setConfirmed] = useState(null);
 
@@ -65,9 +70,9 @@ export default function SeatDetail() {
     : null;
 
   const doReserve = async () => {
-    if (!dry?.ok) return;
+    if (!dry?.ok || !validReason || !rulesAccepted || busy) return;
     setBusy(true);
-    const res = await actions.reserve({ seatId: seat.seatId, startAt });
+    const res = await actions.reserve({ seatId: seat.seatId, startAt, reservationReason: reservationReason.trim(), rulesAccepted });
     setBusy(false);
     if (res.ok) {
       setConfirmed(res.booking);
@@ -105,6 +110,7 @@ export default function SeatDetail() {
           <p className="muted" style={{ marginTop: 6 }}>Seat <strong>{confirmed.seatId}</strong> · {SEAT_TYPES[confirmed.seatType].long}</p>
           <dl className="kv" style={{ textAlign: 'left', margin: '22px auto', maxWidth: 460 }}>
             <dt>Reserved start</dt><dd>{formatDateTime(confirmed.startAt)}</dd>
+            {confirmed.reservationReason && <><dt>Reason for reservation</dt><dd style={{ overflowWrap: 'anywhere', whiteSpace: 'pre-wrap' }}>{confirmed.reservationReason}</dd></>}
             <dt>Check in before</dt><dd>{formatTime(confirmed.graceDeadline)} WIB {state.demoPractice ? `(15-minute arrival grace)` : `(15-minute arrival grace)`}</dd>
             <dt>Session after check-in</dt><dd>{state.demoPractice ? 'Up to 3 hours in Practice Mode' : 'Up to 3 hours, ends at closing time at the latest'}</dd>
           </dl>
@@ -205,6 +211,19 @@ export default function SeatDetail() {
                     />
                     <span className="hint" id="start-help">{state.demoPractice ? "Choose any time (WIB). A past time means its next occurrence. Scan the shared demo QR before the deadline, 15 minutes after your reserved start." : "Choose any minute up to 60 minutes ahead before library closing. The 15-minute arrival grace begins at the reserved time."}</span>
                   </div>
+                  <div className="field">
+                    <label htmlFor="reservation-reason">Reason for reservation *</label>
+                    <textarea id="reservation-reason" className="input" rows={3} maxLength={200} required
+                      value={reservationReason} onChange={(e) => setReasonDraft({ seatId, sessionId, text: e.target.value, accepted: rulesAccepted })}
+                      aria-describedby="reservation-reason-help" placeholder="e.g. Completing an assignment or studying for an exam" />
+                    <span className="hint" id="reservation-reason-help">Briefly describe your academic purpose. Do not include your name, student ID or other personal information. {reservationReason.length}/200</span>
+                  </div>
+                  <label className="row" style={{ alignItems: 'flex-start', gap: 8 }}>
+                    <input type="checkbox" checked={rulesAccepted} required
+                      onChange={(e) => setReasonDraft({ seatId, sessionId, text: reservationReason, accepted: e.target.checked })} />
+                    <span>I agree to use the seat for academic purposes and follow the library rules.</span>
+                  </label>
+                  <Link to="/rules" target="_blank" rel="noreferrer" className="small">Read Library Rules &amp; Regulations</Link>
                   {dry && !dry.ok && (
                     <div className="blocked-reason" role="status">
                       <Notice tone={dry.code === 'SESSION_HAS_ACTIVE_BOOKING' ? 'info' : 'warn'} title="Reservation not possible.">{dry.message}</Notice>
@@ -213,7 +232,7 @@ export default function SeatDetail() {
                       <Alternatives ids={dry.walkInAlternatives} title={`Positions still open for walk-in check-in on arrival (${dry.walkInCount ?? 0})`} />
                     </div>
                   )}
-                  <button type="button" className="btn btn-primary btn-lg btn-block" onClick={doReserve} disabled={busy || !dry?.ok}>
+                  <button type="button" className="btn btn-primary btn-lg btn-block" onClick={doReserve} disabled={busy || !dry?.ok || !validReason || !rulesAccepted}>
                     {busy ? 'Reserving…' : 'Reserve this seat'}
                   </button>
                 </div>

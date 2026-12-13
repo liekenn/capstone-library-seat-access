@@ -15,7 +15,7 @@ const POLL_MS = 15000;
 const ACTED_WINDOW_MS = 8000;
 
 const RPC = {
-  reserve: 'reserve_seat',
+  reserve: 'reserve_seat_with_reason',
   cancel: 'cancel_booking',
   checkIn: 'check_in',
   checkout: 'check_out',
@@ -280,7 +280,7 @@ export function createOnlineBackend({ url, publishableKey, client = null }) {
     },
 
     actions: {
-      reserve: ({ seatId, startAt }) => call(RPC.reserve, { p_seat_id: seatId, p_start_ms: startAt ?? null }),
+      reserve: ({ seatId, startAt, reservationReason, rulesAccepted }) => call(RPC.reserve, { p_seat_id: seatId, p_start_ms: startAt ?? null, p_reservation_reason: reservationReason ?? null, p_rules_accepted: rulesAccepted === true }),
       cancel: ({ bookingId }) => call(RPC.cancel, { p_booking_id: bookingId }, bookingId),
       checkIn: ({ token = null, seatNumber = null, method, requestId }) =>
         call(RPC.checkIn, { p_token: token, p_seat_number: seatNumber, p_method: method, p_request_id: requestId }),
