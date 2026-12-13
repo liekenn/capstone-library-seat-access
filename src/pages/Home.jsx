@@ -12,7 +12,7 @@ const img = (f) => `${import.meta.env.BASE_URL}images/${f}`;
 const AREA_ICON = { 'ML-IND': Armchair, 'ML-PC': Monitor, 'ML-CUB': LayoutGrid, 'ML-G6': Users };
 
 export default function Home() {
-  const { state, now, mode } = useDemo();
+  const { state, now } = useDemo();
   const summaries = PHASE1_AREAS.map((a) => ({ area: a, s: areaSummary(state, a.id, now) }));
   const open = isOpen(now, state.calendar, state.demoPractice);
 
@@ -25,12 +25,12 @@ export default function Home() {
             <source srcSet={`${img('adam-kurniawan-library-1200.webp')} 1200w, ${img('adam-kurniawan-library-1900.webp')} 1900w`} sizes="100vw" type="image/webp" />
             <img src={img('adam-kurniawan-library.jpg')} alt="Reference collection shelves at the Adam Kurniawan Library, with a framed portrait above the Reference sign" fetchPriority="high" />
           </picture>
-          <span className="hero-credit">Photo: Adam Kurniawan Library official website · permission pending · <Link to="/about#photo">details</Link></span>
+          <span className="hero-credit">Photo: Adam Kurniawan Library · <Link to="/about#photo">credit</Link></span>
         </div>
         <div className="hero-content">
           <div className="container">
             <div className="hero-copy">
-              <span className="eyebrow">Adam Kurniawan Library · Academic prototype</span>
+              <span className="eyebrow">Adam Kurniawan Library</span>
               <h1 id="hero-title">Know your seat <em>before</em> you walk in.</h1>
               <p>
                 Find an available seat, reserve it, and check in with a QR code.
@@ -47,9 +47,9 @@ export default function Home() {
       <div className="container stat-strip">
         <div className="card" role="list" aria-label="Phase 1 pilot facts">
           <div className="stat" role="listitem"><div className="num">84</div><div className="lbl">Phase 1 positions in four areas</div><div className="src">Main Library</div></div>
-          <div className="stat" role="listitem"><div className="num">42</div><div className="lbl">Maximum advance holds (50%)</div><div className="src">Proposed limit</div></div>
-          <div className="stat" role="listitem"><div className="num">15<small style={{ fontSize: '1rem' }}> min</small></div><div className="lbl">Arrival grace after start time</div><div className="src">{state.demoPractice ? 'Report-proposed arrival grace' : 'Proposed parameter'}</div></div>
-          <div className="stat" role="listitem"><div className="num">3<small style={{ fontSize: '1rem' }}> h</small></div><div className="lbl">Maximum session after check-in</div><div className="src">Proposed limit</div></div>
+          <div className="stat" role="listitem"><div className="num">42</div><div className="lbl">Maximum advance holds (50%)</div><div className="src">Across four areas</div></div>
+          <div className="stat" role="listitem"><div className="num">15<small style={{ fontSize: '1rem' }}> min</small></div><div className="lbl">Arrival grace after start time</div><div className="src">Check-in deadline</div></div>
+          <div className="stat" role="listitem"><div className="num">3<small style={{ fontSize: '1rem' }}> h</small></div><div className="lbl">Maximum session after check-in</div><div className="src">Study session</div></div>
         </div>
       </div>
 
@@ -118,17 +118,11 @@ export default function Home() {
             </ul>
           </div>
           <div className="card card-wood card-pad stack">
-            <span className="eyebrow" style={{ color: 'var(--wood-700)' }}>Before you try it</span>
-            <h3 style={{ fontFamily: 'var(--font-serif)', fontSize: '1.5rem', fontWeight: 600 }}>What this demo is, and is not</h3>
-            <p>Seat data is <strong>simulated</strong>, not live library occupancy. {mode === 'online' ? 'Bookings are kept in a shared demo database, so your laptop and phone see the same booking.' : 'In this local demo build, data is saved only in this browser.'}</p>
-            <p>Use <strong>Demo Student A, B or C</strong>. No NIM or password is needed; this is not university authentication.</p>
-            <p>Time limits and caps are <strong>proposed</strong>, not approved library policy.</p>
-            <div className="row">
-              <Link to="/about" className="btn btn-primary">Read the disclaimer</Link>
-              <Link to="/rules" className="btn btn-outline">See the rules</Link>
-            </div>
+            <h3>Use the library responsibly</h3>
+            <p>Reserve a seat for study, assignments or research. Keep the library quiet and check out when you finish.</p>
+            <div className="row"><Link to="/rules" className="btn btn-outline">Library rules</Link></div>
           </div>
-        </div>
+          </div>
       </section>
 
     </>

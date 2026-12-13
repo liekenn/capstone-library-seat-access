@@ -19,14 +19,14 @@ export default function HowItWorks() {
       <header className="page-head">
         <span className="eyebrow">How it works</span>
         <h1>From finding a seat to checking out</h1>
-        <p className="lead">This prototype implements Concept 1 of the capstone report, <em>QR-Based Seat Reservation with Active-Session Reminders</em>. Concepts 2 (automatic occupancy detection) and 3 (virtual queue) remain separate alternatives and are not part of this website.</p>
+        <p className="lead">Choose a seat, reserve it, check in and check out when finished.</p>
       </header>
       <section className="section-tight" style={{ paddingTop: 0 }}>
         <div className="grid-2">
           <div className="card card-pad">
-            <span className="eyebrow">State machine 1</span>
+            <span className="eyebrow">Reservation</span>
             <h2>Booking state</h2>
-            <p className="muted">The digital reservation record (report Section 6.1.2).</p>
+            <p className="muted">Your reservation status.</p>
             <ul className="timeline">
               {FLOW.map(([s, t]) => <li key={s} className="done"><BookingPill state={s} /><div className="small" style={{ marginTop: 4 }}>{t}</div></li>)}
             </ul>
@@ -36,7 +36,7 @@ export default function HowItWorks() {
             </ul>
           </div>
           <div className="card card-pad">
-            <span className="eyebrow">State machine 2</span>
+            <span className="eyebrow">Seat availability</span>
             <h2>Physical seat status</h2>
             <p className="muted">What is actually at the seat, recorded with a timestamp and an evidence source. It is independent of the booking.</p>
             <div className="legend" style={{ marginBottom: 18 }}>{PHYSICAL_ORDER.map((s) => <StatusPill key={s} status={s} />)}</div>
@@ -53,7 +53,7 @@ export default function HowItWorks() {
         <h2>Check-in: four checks at once</h2>
         <div className="grid-4">
           {[
-            ['Right seat', 'The QR label holds an opaque token. It must resolve to the seat of your booking. A wrong seat is rejected and your hold stays.'],
+            ['Right seat', 'Seat-specific QR labels must match the booking. The shared practice QR checks booking ownership and timing, not physical location.'],
             ['Right student', 'The booking must belong to your demo session. Another student scanning your seat is refused.'],
             ['Right time', 'Practice Mode allows early check-in. The deadline is 15 minutes after the reserved start. Expired holds are refused.'],
             ['Not replayed', 'Each check-in request can be used once. Re-sending the same request is rejected.'],

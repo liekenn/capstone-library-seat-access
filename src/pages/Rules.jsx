@@ -1,74 +1,83 @@
-import { OPENING_HOURS, POLICY, PROVENANCE } from '../config/policy.js';
-import { ProvenanceBadge } from '../components/ui/Badges.jsx';
-import { Notice } from '../components/ui/Notice.jsx';
+import { OPENING_HOURS, POLICY } from '../config/policy.js';
+import { useDemo } from '../hooks/useDemo.jsx';
+
 export default function Rules() {
+  const { state } = useDemo();
+  const practice = state.demoPractice;
+  const overrides = {
+    holdCapShare: '50% per area',
+    ...(practice ? {
+    maxSessionMs: 'Up to 3 hours',
+    freshnessLimitMs: 'Disabled during practice sessions',
+    bookingHorizonMs: 'Any HH:mm WIB; past times refer to the next occurrence',
+    earlyCheckInMs: 'Allowed after reservation, before the deadline',
+    sessionEndCappedAtClosing: 'Not applied during practice sessions',
+    } : {}),
+  };
   return (
     <div className="container page">
       <header className="page-head">
-        <span className="eyebrow">Rules &amp; parameters</span>
-        <h1>The rules this prototype enforces</h1>
-        <p className="lead">Each value shows where it comes from. Report proposals are test parameters under evaluation, not approved library policy.</p>
+        <h1>Library Rules &amp; Regulations</h1>
+        <p className="lead">Study responsibly and respect other library users.</p>
       </header>
       <div className="stack-lg">
         <section className="card card-pad stack" aria-labelledby="library-rules-title">
-          <h2 id="library-rules-title">Library Rules &amp; Regulations</h2>
-          <p className="muted">Use study seats responsibly, for academic and research activities, and respect other library users.</p>
+          <h2 id="library-rules-title">General Rules</h2>
           <div className="grid-2">
             <div>
               <h3>Permitted activities</h3>
-              <ul>
-                <li>Individual study, reading and exam preparation.</li>
-                <li>Assignments, research and academic projects.</li>
-                <li>Quiet group study and academic discussion.</li>
-                <li>Studying while waiting for the next class.</li>
-              </ul>
+              <p>Use the library mainly for study and research: reading, assignments, exam preparation and quiet group work. Studying between classes is welcome.</p>
+              <h3>Respect and care</h3>
+              <p>Dress appropriately, speak quietly, use furniture properly and return it to its place. Put consulted books on the trolley.</p>
+              <p>Use rubbish bins; never mark, tear or damage walls, furniture or materials.</p>
             </div>
             <div>
-              <h3>Library conduct</h3>
-              <ul>
-                <li>Keep voices low and treat furniture and materials carefully.</li>
-                <li>Do not sleep, smoke, play games or engage in disruptive entertainment inside the library.</li>
-                <li>Eat and drink outside the library; dispose of rubbish properly.</li>
-                <li>Do not leave personal belongings overnight.</li>
-              </ul>
+              <h3>Prohibited activities</h3>
+              <p>Keep sleeping, smoking, eating, drinking, online gaming, joking and phone or radio use outside the library.</p>
+              <p>Never leave belongings overnight; the library disclaims responsibility for lost belongings or issued books.</p>
+              <h3>Lost property and discipline</h3>
+              <p>Report lost or found items immediately. Staff may remove disruptive users and discipline rule violations.</p>
             </div>
           </div>
-          <Notice tone="info" title="Proposed study-seat guidelines (subject to library approval)">
-            Do not reserve or occupy a study seat solely to wait for class, relax or socialize without an academic purpose. Do not use belongings to hold a seat unnecessarily. These additional guidelines are proposals, not approved library policy.
-          </Notice>
-          <a href="https://library.president.ac.id/about/rules.html" target="_blank" rel="noreferrer">Official Adam Kurniawan Library Rules &amp; Regulations</a>
+          <div className="rule-box">
+            <strong>Study-seat guidelines (proposed)</strong>
+            <p style={{ marginBottom: 0 }}>Reserve seats for academic activities only. Do not occupy seats merely to wait for class, relax or socialize, or block seats with belongings. On-site QR check-in is subject to library approval under its phone-use rule.</p>
+          </div>
+          <a href="https://library.president.ac.id/about/rules.html" target="_blank" rel="noreferrer">Official library regulations</a>
         </section>
-        <Notice tone="sim" title="Academic Practice Mode (online demo only)">
-          Website testing is available 24/7. Any HH:mm WIB is selectable in Practice Mode, and a shared QR may be scanned immediately after booking,
-          and the 20-minute simulated-status freshness cutoff is disabled for the prepared fixture. These are explicit DEMO OVERRIDES,
-          not approved library operating hours, not field observations and not modifications to the report's engineering requirements.
-          QR token, booking ownership and replay prevention still apply. An unconfirmed reservation expires 15 minutes after the reserved start, as proposed in the report.
-        </Notice>
-        <div className="row">
-          {Object.keys(PROVENANCE).map((k) => <span key={k} className="row" style={{ gap: 8 }}><ProvenanceBadge provenance={k} /><span className="small muted">{PROVENANCE[k]}</span></span>)}
-        </div>
-        <div className="table-wrap">
-          <table className="table">
-            <thead><tr><th>Rule</th><th>Value used</th><th>Status</th></tr></thead>
-            <tbody>
-              <tr><td><strong>Opening hours</strong></td><td>{OPENING_HOURS.term.label}; {OPENING_HOURS.break.label}. {OPENING_HOURS.closedNote}.</td><td><ProvenanceBadge provenance={OPENING_HOURS.provenance} /></td></tr>
-              {Object.entries(POLICY).map(([k, p]) => (
-                <tr key={k}><td><strong>{p.label}</strong></td><td>{p.display}</td><td><ProvenanceBadge provenance={p.provenance} /></td></tr>
-              ))}
-              <tr><td><strong>One active booking per student session</strong></td><td>A second hold is refused while one is HELD or CHECKED_IN</td><td><ProvenanceBadge provenance="DEMO_ASSUMPTION" /></td></tr>
-              <tr><td><strong>Cancellation</strong></td><td>Seat becomes UNKNOWN until verified</td><td><ProvenanceBadge provenance="DEMO_ASSUMPTION" /></td></tr>
-            </tbody>
-          </table>
-        </div>
-        <div className="grid-2">
-          <Notice tone="warn" title="Not decided yet, so not enforced:">
-            the rule and time limit for belongings left on a seat (OI-3, T08); the renewal priority rule (T09); role-based access to incident logs (T10);
-            accessible-seat allocation; the freshness limit (only a demo value is used). The prototype displays these cases but never applies an invented rule.
-          </Notice>
-          <Notice tone="info" title="Fail-closed:">
-            disputed, stale, expired, duplicate or unapproved cases are never offered as available (Section 7.1.1). When in doubt, the seat is UNKNOWN.
-          </Notice>
-        </div>
+        <section className="card card-pad stack" aria-label="Other library regulations">
+          <h2>Library Services</h2>
+          <details><summary><strong>Library users and access</strong></summary>
+            <p>Registered students, active faculty and staff qualify for membership. Community users need permission from the head librarian for limited access; others may use the reading room.</p>
+          </details>
+          <details><summary><strong>Borrowing and returning books</strong></summary>
+            <p>Show ID; borrow only for yourself, never transfer loans, obtain staff authorization before removal, return on time and clear overdue items/fines before borrowing.</p>
+            <p>Loans: students 3 books/7 days, staff 10/7 days (three extensions each), faculty 15/120 days. General book fines: Rp10,000/volume day one, Rp3,000/day thereafter. Replace lost/damaged items with equivalent current editions.</p>
+          </details>
+          <details><summary><strong>Library clearance</strong></summary>
+            <p>Submit final-report files via PUIS, provide signed examiner approval, return loans and settle fines before graduation. Follow the current <a href="https://library.president.ac.id/about/rules.html" target="_blank" rel="noreferrer">official submission instructions</a> for document formats and verification.</p>
+          </details>
+        </section>
+        <section className="stack" aria-label="Reservation rules">
+          <h2>Reservation Rules</h2>
+          <p className="small muted">Proposed booking rules and current settings.</p>
+          <div className="table-wrap">
+            <table className="table">
+              <thead><tr><th>Rule</th><th>Value</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Library opening hours</strong></td><td>{OPENING_HOURS.term.label}; {OPENING_HOURS.break.label}. {OPENING_HOURS.closedNote}.</td></tr>
+                {practice && <tr><td><strong>Practice access</strong></td><td>24/7</td></tr>}
+                {Object.entries(POLICY).map(([k, p]) => (
+                  <tr key={k}><td><strong>{p.label}</strong></td><td>{overrides[k] ?? p.display}</td></tr>
+                ))}
+                <tr><td><strong>Reservation purpose</strong></td><td>Enter an academic reason and accept the library rules.</td></tr>
+                <tr><td><strong>Active bookings</strong></td><td>One per student session.</td></tr>
+                <tr><td><strong>Cancellation, expiry and checkout</strong></td><td>The seat becomes UNKNOWN until verified.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p className="small muted">Renewal approval, belongings time limits and staff verification procedures are still pending.</p>
+        </section>
       </div>
     </div>
   );

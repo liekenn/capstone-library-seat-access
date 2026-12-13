@@ -79,7 +79,7 @@ export default function CheckIn() {
       <header className="page-head">
         <span className="eyebrow">Check in at seat</span>
         <h1>Check in at your seat</h1>
-        <p className="lead">Scan the <strong>shared demo QR</strong> after reserving. In Practice Mode, you can check in immediately. The system checks your booking and deadline, not your physical location. The proposed system uses seat-specific QR labels.</p>
+        <p className="lead">Scan the shared QR for your reservation before the check-in deadline.</p>
       </header>
       <SystemNotices />
 
@@ -91,9 +91,7 @@ export default function CheckIn() {
                 <h2 id="scan-title" className="card-title">Scan the seat label</h2>
                 {method === 'demo' && <SimBadge>Demo scan – simulates the camera</SimBadge>}
               </div>
-              <Notice tone="info" title="Which QR should I scan?">
-                Use the <strong>shared demo QR</strong> supplied by the presenters. It works only for your own active reservation within the check-in window. This is a simulation, not proof of seat location.
-              </Notice>
+              <p className="small muted">Use your active booking. The shared QR does not verify physical seat location.</p>
               <div className="method-tabs" role="tablist" aria-label="Check-in method">
                 {linkToken && <button type="button" role="tab" aria-selected={method === 'link'} onClick={() => setMethod('link')}><ScanLine aria-hidden="true" />Scanned link</button>}
                 <button type="button" role="tab" aria-selected={method === 'camera'} onClick={() => setMethod('camera')}><Camera aria-hidden="true" />Camera</button>
@@ -103,7 +101,7 @@ export default function CheckIn() {
 
               {method === 'link' && linkToken && (
                 <div className="stack">
-                  <Notice tone="info" title="QR link opened.">Confirm check-in for your current booking. The shared demo QR is not a physical seat-location verification.</Notice>
+                  <Notice tone="info" title="QR link opened.">Confirm check-in for your current booking.</Notice>
                   <button type="button" className="btn btn-primary btn-lg" disabled={busy} onClick={() => submit({ token: linkToken, method: 'QR_LINK' })}>
                     <CircleCheck aria-hidden="true" />Confirm check-in at this seat
                   </button>

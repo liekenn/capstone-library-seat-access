@@ -6,10 +6,8 @@ export function Footer() {
       <div className="container">
         <div className="footer-grid">
           <div>
-            <h4>Seat Access · Prototype</h4>
-            <p>
-              QR seat reservation prototype · Capstone Design, Industrial Engineering, Group 3.
-            </p>
+            <h4>Seat Access</h4>
+            <p>Adam Kurniawan Library · Capstone Group 3</p>
           </div>
           <div>
             <h4>Students</h4>
@@ -37,11 +35,7 @@ export function Footer() {
             </ul>
           </div>
         </div>
-        <div className="footer-legal">
-          <span>Academic prototype. Simulated seat data, not live occupancy. Demo sessions are not university authentication.</span>
-          <span>Not an official university or library service. Rules are proposed, not approved library policy.</span>
-          <span>Photo: Adam Kurniawan Library official website. Permission pending – see About.</span>
-        </div>
+        <div className="footer-legal"><span>Capstone Design · Industrial Engineering · Group 3</span></div>
       </div>
     </footer>
   );

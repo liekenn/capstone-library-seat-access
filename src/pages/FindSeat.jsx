@@ -60,7 +60,7 @@ export default function FindSeat() {
               );
             })}
           </div>
-          <SimBadge>Simulated seat data – not live occupancy</SimBadge>
+          <SimBadge>Sample seat data</SimBadge>
         </div>
         <div className="toolbar-row">
           <label className="toggle">

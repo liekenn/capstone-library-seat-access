@@ -18,7 +18,7 @@ export function Brand() {
       <span className="brand-mark" aria-hidden="true"><span /><span /><span /><span /></span>
       <span className="brand-text">
         <b>Seat Access</b>
-        <small>Adam Kurniawan Library · Prototype</small>
+        <small>Adam Kurniawan Library</small>
       </span>
     </Link>
   );
