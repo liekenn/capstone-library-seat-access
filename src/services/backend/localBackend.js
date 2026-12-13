@@ -49,7 +49,12 @@ export function createLocalBackend() {
     },
     async refresh() {},
     actions: {
-      reserve: ({ seatId, startAt }) => run((s, n) => engine.reserve(s, { sessionId: sessionId(), seatId, startAt: startAt ?? n }, n)),
+      reserve: async ({ seatId, startAt, reservationReason, rulesAccepted }) => {
+        const purpose = typeof reservationReason === 'string' ? reservationReason.trim() : '';
+        if (!purpose || purpose.length > 200) return { ok: false, code: 'INVALID_REASON', message: 'Enter an academic purpose (1–200 characters).' };
+        if (rulesAccepted !== true) return { ok: false, code: 'RULES_NOT_ACCEPTED', message: 'Please accept the library rules.' };
+        return run((s, n) => engine.reserve(s, { sessionId: sessionId(), seatId, startAt: startAt ?? n, reservationReason: purpose }, n));
+      },
       cancel: ({ bookingId }) => run((s, n) => engine.cancel(s, { sessionId: sessionId(), bookingId }, n)),
       checkIn: (p) => run((s, n) => engine.checkIn(s, { sessionId: sessionId(), ...p }, n)),
       checkout: ({ bookingId, method }) => run((s, n) => engine.checkout(s, { sessionId: sessionId(), bookingId, method }, n)),

@@ -54,6 +54,7 @@ export default function MyBooking() {
                   <dt>Seat</dt><dd className="mono">{mine.seatId} · {SEAT_TYPES[mine.seatType].long}</dd>
                   <dt>Booked at</dt><dd>{formatDateTime(mine.createdAt)}</dd>
                   <dt>Reserved start</dt><dd>{formatDateTime(mine.startAt)}</dd>
+                  {mine.reservationReason && <><dt>Reason for reservation</dt><dd style={{ overflowWrap: 'anywhere', whiteSpace: 'pre-wrap' }}>{mine.reservationReason}</dd></>}
                   <dt>Check in before</dt><dd style={{ color: 'var(--danger-700)' }}>{formatTime(mine.graceDeadline)} WIB · {formatDuration(Math.max(0, mine.graceDeadline - now))} left</dd>
                 </dl>
                 {now < mine.startAt && <Notice tone="info">{state.demoPractice ? "Practice Mode: early check-in is allowed. The deadline is 15 minutes after your reserved start." : `The check-in window opens at ${formatTime(mine.startAt)}. Booking early does not start the 15-minute clock.`}</Notice>}
@@ -89,7 +90,7 @@ export default function MyBooking() {
                     <tbody>
                       {history.map((b) => (
                         <tr key={b.id}>
-                          <td className="mono">{b.id}</td>
+                          <td className="mono">{b.id}{b.reservationReason && <details className="small" style={{ whiteSpace: 'normal', overflowWrap: 'anywhere', maxWidth: 220 }}><summary>Reason</summary>{b.reservationReason}</details>}</td>
                           <td className="mono">{b.seatId}</td>
                           <td>{b.kind === 'WALK_IN' ? 'Walk-in' : 'Advance hold'}</td>
                           <td><BookingPill state={b.state} /></td>

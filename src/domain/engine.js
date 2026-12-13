@@ -97,7 +97,7 @@ export function startOptions(now, calendar = 'term', practiceMode = false) {
 
 // ---------- reservation ----------
 
-export function reserve(prev, { sessionId, seatId, startAt }, now) {
+export function reserve(prev, { sessionId, seatId, startAt, reservationReason = null }, now) {
   const state = clone(prev);
   const seat = seatById(seatId);
   const start = startAt ?? now;
@@ -149,6 +149,7 @@ export function reserve(prev, { sessionId, seatId, startAt }, now) {
   let booking = {
     id, seatId, areaId: seat.areaId, seatType: seat.seatType,
     sessionId, studentLabel: studentLabelFor(state, sessionId), kind: 'ADVANCE',
+    reservationReason,
     state: BOOKING.REQUESTED, createdAt: now, startAt: start,
     // Both modes use the report-proposed 15-minute arrival grace from reserved start.
     graceDeadline: start + value('arrivalGraceMs'),

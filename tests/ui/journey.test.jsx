@@ -44,7 +44,14 @@ describe('T15 student interface journey', () => {
     fireEvent.change(screen.getByLabelText(/Start time/i), {
       target: { value: '12:30' },
     });
-    await user.click(await screen.findByRole('button', { name: 'Reserve this seat' }, T));
+    const reserveButton = await screen.findByRole('button', { name: 'Reserve this seat' }, T);
+    expect(reserveButton).toBeDisabled();
+    fireEvent.change(screen.getByLabelText(/Reason for reservation/i), { target: { value: 'Completing an assignment' } });
+    expect(reserveButton).toBeDisabled();
+    await user.click(screen.getByRole('checkbox', { name: /I agree to use the seat/i }));
+    expect(reserveButton).toBeEnabled();
+    await user.click(reserveButton);
+    expect(await screen.findByText('Completing an assignment', {}, T)).toBeInTheDocument();
     expect(await screen.findByText('BK-0401', {}, T)).toBeInTheDocument();
     expect(screen.getByText(/12:45 WIB \(15-minute arrival grace\)/)).toBeInTheDocument();
 
