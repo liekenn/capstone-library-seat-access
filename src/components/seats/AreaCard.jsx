@@ -1,13 +1,14 @@
 import { PHYSICAL_ORDER, PHYSICAL_LABEL } from '../../domain/constants.js';
 import { SEAT_TYPES } from '../../data/areas.js';
 import { FreshnessStamp } from './FreshnessStamp.jsx';
+import { seatPhotoStyle } from '../../visuals/seatPhotos.js';
 
 /** Counts by mutually exclusive physical state, with a proportional bar (Table 6.9 S1). */
 export function AreaCard({ area, summary, now, selected, onSelect, heldAdvance, practiceMode = false }) {
   const total = area.count;
   const { counts } = summary;
   return (
-    <div className={`area-card${selected ? ' selected' : ''}`}>
+    <div className={`area-card${selected ? ' selected' : ''}`} data-area={area.id} style={seatPhotoStyle(area.id)}>
       <div className="area-card-top">
         <span className="area-code">{area.id}</span>
         <span className="area-type">{SEAT_TYPES[area.seatType]?.label}</span>

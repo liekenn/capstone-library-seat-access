@@ -7,6 +7,7 @@ import { PHASE1_AREAS } from '../data/areas.js';
 import { areaSummary } from '../domain/seatStatus.js';
 import { SimBadge } from '../components/ui/Badges.jsx';
 import { isOpen } from '../domain/time.js';
+import { seatPhotoStyle } from '../visuals/seatPhotos.js';
 
 const img = (f) => `${import.meta.env.BASE_URL}images/${f}`;
 const AREA_ICON = { 'ML-IND': Armchair, 'ML-PC': Monitor, 'ML-CUB': LayoutGrid, 'ML-G6': Users };
@@ -21,9 +22,9 @@ export default function Home() {
       <section className="hero" aria-labelledby="hero-title">
         <div className="hero-media">
           <picture>
-            <source media="(max-width: 900px)" srcSet={img('adam-kurniawan-library-mobile.webp')} type="image/webp" />
-            <source srcSet={`${img('adam-kurniawan-library-1200.webp')} 1200w, ${img('adam-kurniawan-library-1900.webp')} 1900w`} sizes="100vw" type="image/webp" />
-            <img src={img('adam-kurniawan-library.jpg')} alt="Reference collection shelves at the Adam Kurniawan Library, with a framed portrait above the Reference sign" fetchPriority="high" />
+            <source media="(max-width: 900px)" srcSet={img('visuals/individual-mobile.webp')} type="image/webp" />
+            <source srcSet={`${img('visuals/individual-1200.webp')} 1200w, ${img('visuals/individual-1900.webp')} 1900w`} sizes="100vw" type="image/webp" />
+            <img src={img('visuals/individual.jpg')} alt="Red individual study chairs and reading desks at Adam Kurniawan Library" fetchPriority="high" />
           </picture>
           <span className="hero-credit">Photo: Adam Kurniawan Library · <Link to="/about#photo">credit</Link></span>
         </div>
@@ -67,7 +68,7 @@ export default function Home() {
             {summaries.map(({ area, s }) => {
               const Icon = AREA_ICON[area.id];
               return (
-                <Link key={area.id} to={`/find?area=${area.id}`} className="card card-hover area-tile">
+                <Link key={area.id} to={`/find?area=${area.id}`} className="card card-hover area-tile" data-seat-visual={area.id} style={seatPhotoStyle(area.id)}>
                   <span className="tile-icon"><Icon aria-hidden="true" /></span>
                   <div>
                     <span className="area-code">{area.id}</span>

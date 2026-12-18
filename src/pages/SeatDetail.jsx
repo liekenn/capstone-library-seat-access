@@ -16,6 +16,7 @@ import { Empty } from '../components/ui/Empty.jsx';
 import { FreshnessStamp } from '../components/seats/FreshnessStamp.jsx';
 import { StudentGate } from '../components/booking/StudentGate.jsx';
 import { SystemNotices } from '../components/booking/SystemNotices.jsx';
+import { seatPhotoStyle } from '../visuals/seatPhotos.js';
 
 function Alternatives({ ids, title = 'Choose another verified seat of the same type' }) {
   if (!ids?.length) return null;
@@ -127,7 +128,7 @@ export default function SeatDetail() {
   return (
     <div className="container page">
       <button type="button" className="btn btn-ghost btn-sm" onClick={() => navigate(-1)} style={{ marginBottom: 14 }}><ArrowLeft aria-hidden="true" />Back</button>
-      <div className="seat-hero">
+      <div className="seat-hero" data-area={seat.areaId} style={seatPhotoStyle(seat.areaId)}>
         <div>
           <span className="eyebrow">Seat detail</span>
           <div className="seat-id">{seat.seatId}</div>
