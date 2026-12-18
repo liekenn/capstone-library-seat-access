@@ -9,7 +9,7 @@
 - **Before public deployment:** obtain written permission from the library (including for the portrait), or replace the four image
   files with your own photo using the same file names. No code change is needed.
 
-# Background and preview photographs (`public/images/library/`)
+# Background and preview photographs (`public/images/hd/`)
 
 - **Source:** Adam Kurniawan Library official website (library.president.ac.id) and photos supplied by the team. **Permission status is the same as above: not confirmed.**
 - **Processing:** real photographs only, no generated imagery.
@@ -18,3 +18,6 @@
   - `individual`, `with-pc`, `cubicle`, `sofa`, `reference`, `shelves*`: cropped, white balance, contrast and sharpness corrected.
     The browser/banner edge, the monitor sticker (`with-pc`) and colour specks (`sofa`) were removed.
 - **Not changed:** people, furniture and permanent signs that are part of the rooms.
+- **HD versions:** exported at 2560x1440 (backdrops) and 2880x1152 (area banners). The sources are smaller, so detail was reconstructed with
+  Real-ESRGAN (`realesr-general-x4v3`) and blended with a plain resize. Visible faces were left out of the reconstruction.
+  In `with-pc`, the advertising text on the stand was also removed.
