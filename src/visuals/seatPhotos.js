@@ -6,7 +6,7 @@
 export const SEAT_PHOTOS = Object.freeze({
   'ML-IND': 'individual',
   'ML-CUB': 'cubicle',
-  'ML-PC': 'with-pc',
+  'ML-PC': 'computer',
   'ML-G6': 'group',
 });
 
@@ -14,7 +14,7 @@ export const SEAT_PHOTOS = Object.freeze({
 const PHOTO_FOCUS = Object.freeze({
   'ML-IND': 'center 46%',
   'ML-CUB': 'center 72%',
-  'ML-PC': 'center 34%',
+  'ML-PC': 'center 78%',
   'ML-G6': 'center 42%',
 });
 

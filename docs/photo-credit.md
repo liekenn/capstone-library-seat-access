@@ -15,9 +15,9 @@
 - **Processing:** real photographs only, no generated imagery.
   - `hero*`, `red-tables`, `group`: the website's flat colour overlay was reversed mathematically, and its caption text was removed by
     combining several captures of the same photo in which the caption sits in different places. Only a few remaining pixels were retouched.
-  - `individual`, `with-pc`, `cubicle`, `sofa`, `reference`, `shelves*`: cropped, white balance, contrast and sharpness corrected.
-    The browser/banner edge, the monitor sticker (`with-pc`) and colour specks (`sofa`) were removed.
+  - `individual`, `cubicle`, `sofa`, `reference`, `shelves*`: cropped, white balance, contrast and sharpness corrected.
+    The browser edge and colour specks (`sofa`) were removed.
 - **Not changed:** people, furniture and permanent signs that are part of the rooms.
 - **HD versions:** exported at 2560x1440 (backdrops) and 2880x1152 (area banners). The sources are smaller, so detail was reconstructed with
   Real-ESRGAN (`realesr-general-x4v3`) and blended with a plain resize. Visible faces were left out of the reconstruction.
-  In `with-pc`, the advertising text on the stand was also removed.
+- **Computer Area:** `computer*` shows the Reference desk photo supplied by the team; it replaced the earlier `with-pc` photo.
