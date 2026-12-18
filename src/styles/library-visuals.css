@@ -4,6 +4,10 @@
  * Domain logic, seat IDs, map geometry, rules, bookings and status colors unchanged.
  */
 
+/* Adam Kurniawan Library "A" mark in the existing brand slot (same size and position). */
+.brand-mark { background: url('/images/library/adam-kurniawan-library-mark.webp') center / 100% 100% no-repeat; border-radius: 0; }
+.brand-mark span { visibility: hidden; }
+
 /* Small official-university identity at the trailing end of the original header. */
 .pu-brand {
   display: inline-flex;
@@ -38,7 +42,7 @@
   height: clamp(115px, 12vw, 155px);
   margin: -24px -24px 2px;
   background-image: var(--seat-photo), var(--seat-photo-fallback);
-  background-position: center;
+  background-position: var(--seat-photo-focus, center);
   background-size: cover;
   border-radius: calc(var(--radius-lg) - 1px) calc(var(--radius-lg) - 1px) 0 0;
 }
@@ -59,9 +63,9 @@
   background-size: cover;
   background-position: center;
 }
-.stat-strip + .section { --section-photo: url('/images/visuals/sofa.webp'); }
-#main > .section.section-alt { --section-photo: url('/images/visuals/shelves-full.webp'); background-position: center, center, center 20%; }
-#main > .section-alt + .section { --section-photo: url('/images/visuals/group.webp'); }
+.stat-strip + .section { --section-photo: url('/images/library/sofa.webp'); }
+#main > .section.section-alt { --section-photo: url('/images/library/shelves-full.webp'); background-position: center, center, center 20%; }
+#main > .section-alt + .section { --section-photo: url('/images/library/group.webp'); }
 
 /* Inner pages: one viewport-sized photo that stays still while the page scrolls, so it is never stretched
  * over a long page. The centre column is veiled for reading; the margins show the library. */
@@ -114,7 +118,7 @@ html[data-library-route]:not([data-library-route='home']) .page-head .lead { col
   margin: -20px -20px 6px;
   border-radius: calc(var(--radius-lg) - 2px) calc(var(--radius-lg) - 2px) 0 0;
   background-image: var(--seat-photo), var(--seat-photo-fallback);
-  background-position: center;
+  background-position: var(--seat-photo-focus, center);
   background-size: cover;
   pointer-events: none;
 }
