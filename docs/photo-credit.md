@@ -9,7 +9,7 @@
 - **Before public deployment:** obtain written permission from the library (including for the portrait), or replace the four image
   files with your own photo using the same file names. No code change is needed.
 
-# Background and preview photographs (`public/images/visuals/`)
+# Background and preview photographs (`public/images/library/`)
 
 - **Source:** Adam Kurniawan Library official website (library.president.ac.id) and photos supplied by the team. **Permission status is the same as above: not confirmed.**
 - **Processing:** real photographs only, no generated imagery.

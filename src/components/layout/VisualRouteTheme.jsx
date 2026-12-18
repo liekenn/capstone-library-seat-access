@@ -26,7 +26,7 @@ const SCENES = Object.freeze({
 });
 const DEFAULT_SCENE = ['sofa.webp', 'shelves-full.webp'];
 
-const visualUrl = (file) => `${import.meta.env.BASE_URL}images/visuals/${file}`;
+const visualUrl = (file) => `${import.meta.env.BASE_URL}images/library/${file}`;
 
 /** Same selection rule as the Find a Seat page (?type= and ?area=), or the area of /seat/:seatId. */
 function selectedAreaId(page, detail, search) {

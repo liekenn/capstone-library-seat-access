@@ -16,13 +16,13 @@ const BANNER_FOCUS = Object.freeze({
 
 export function seatPhotoUrl(areaId) {
   const filename = SEAT_PHOTOS[areaId] ?? 'shelves.webp';
-  return `${import.meta.env.BASE_URL}images/visuals/${filename}`;
+  return `${import.meta.env.BASE_URL}images/library/${filename}`;
 }
 
 export function seatPhotoStyle(areaId) {
   return {
     '--seat-photo': `url("${seatPhotoUrl(areaId)}")`,
-    '--seat-photo-fallback': `url("${import.meta.env.BASE_URL}images/visuals/${SEAT_PHOTOS[areaId] ?? 'shelves.webp'}")`,
+    '--seat-photo-fallback': `url("${import.meta.env.BASE_URL}images/library/${SEAT_PHOTOS[areaId] ?? 'shelves.webp'}")`,
     '--seat-photo-focus': BANNER_FOCUS[areaId] ?? 'center',
   };
 }
