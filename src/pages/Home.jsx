@@ -7,9 +7,9 @@ import { PHASE1_AREAS } from '../data/areas.js';
 import { areaSummary } from '../domain/seatStatus.js';
 import { SimBadge } from '../components/ui/Badges.jsx';
 import { isOpen } from '../domain/time.js';
+import { HeroSlides } from '../components/home/HeroSlides.jsx';
 import { seatPhotoStyle } from '../visuals/seatPhotos.js';
 
-const img = (f) => `${import.meta.env.BASE_URL}images/${f}`;
 const AREA_ICON = { 'ML-IND': Armchair, 'ML-PC': Monitor, 'ML-CUB': LayoutGrid, 'ML-G6': Users };
 
 export default function Home() {
@@ -21,11 +21,7 @@ export default function Home() {
     <>
       <section className="hero" aria-labelledby="hero-title">
         <div className="hero-media">
-          <picture>
-            <source media="(max-width: 900px)" srcSet={img('hd/hero-mobile.webp')} type="image/webp" />
-            <source srcSet={`${img('hd/hero-1200.webp')} 1200w, ${img('hd/hero-2560.webp')} 2560w`} sizes="100vw" type="image/webp" />
-            <img src={img('hd/hero.jpg')} alt="Red individual study chairs and reading desks at Adam Kurniawan Library" fetchPriority="high" />
-          </picture>
+          <HeroSlides />
           <span className="hero-credit">Photo: Adam Kurniawan Library · <Link to="/about#photo">credit</Link></span>
         </div>
         <div className="hero-content">
