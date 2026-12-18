@@ -11,6 +11,7 @@ import { SimBadge } from '../components/ui/Badges.jsx';
 import { Empty } from '../components/ui/Empty.jsx';
 import { SystemNotices } from '../components/booking/SystemNotices.jsx';
 import { FreshnessStamp } from '../components/seats/FreshnessStamp.jsx';
+import { seatPhotoStyle } from '../visuals/seatPhotos.js';
 
 const TYPE_ICON = { INDIVIDUAL: Armchair, WITH_PC: Monitor, CUBICLE: LayoutGrid, GROUP6: Users };
 
@@ -79,7 +80,7 @@ export default function FindSeat() {
       </div>
 
       {area && (
-        <section className="card map-card" aria-labelledby="map-title">
+        <section className="card map-card" data-selected-area={area.id} style={seatPhotoStyle(area.id)} aria-labelledby="map-title">
           <div className="map-head">
             <div>
               <h2 id="map-title" style={{ fontSize: '1.45rem', marginBottom: 4 }}>{area.name} <span className="muted" style={{ fontFamily: 'var(--font-sans)', fontSize: '1rem' }}>· {area.id}</span></h2>

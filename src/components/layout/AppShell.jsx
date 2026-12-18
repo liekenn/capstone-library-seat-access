@@ -7,12 +7,14 @@ import { Footer } from './Footer.jsx';
 import { Toasts } from './Toasts.jsx';
 import { PageSkeleton } from './PageSkeleton.jsx';
 import { ScrollToTop } from './ScrollToTop.jsx';
+import { VisualRouteTheme } from './VisualRouteTheme.jsx';
 
 export function AppShell() {
   return (
     <>
       <a className="skip-link" href="#main">Skip to content</a>
       <ScrollToTop />
+        <VisualRouteTheme />
       <ProtoBar />
       <Header />
       <SessionBanner />

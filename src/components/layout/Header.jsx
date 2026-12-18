@@ -57,6 +57,10 @@ export function Header() {
             {open ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
             <span className="sr-only">Menu</span>
           </button>
+          <a href="https://president.ac.id/" className="pu-brand" target="_blank" rel="noreferrer" aria-label="President University official website">
+            <img src={`${import.meta.env.BASE_URL}images/visuals/president-university-mark.webp`} alt="President University emblem" />
+            <span>President University</span>
+          </a>
         </div>
       </div>
       <nav id="mobile-nav" className={`mobile-nav${open ? ' open' : ''}`} aria-label="Mobile">{links}</nav>
