@@ -28,7 +28,7 @@ export default function About() {
           </details>
           <h2 id="photo">Homepage photograph</h2>
           <p>Source: Adam Kurniawan Library website. Republication permission has not been confirmed.</p>
-          <img src={img('hd/library-shelves.webp')} alt="Adam Kurniawan Library reference shelves" style={{ borderRadius: 16, marginTop: 12 }} loading="lazy" />
+          <img src={img('hd/portrait-wall.webp')} alt="Adam Kurniawan Library reference shelves" style={{ borderRadius: 16, marginTop: 12 }} loading="lazy" />
         </div>
         <aside className="sticky-col stack">
           <div className="card card-pad stack">

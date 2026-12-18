@@ -13,7 +13,7 @@
 
 - **Source:** Adam Kurniawan Library official website (library.president.ac.id) and photos supplied by the team. **Permission status is the same as above: not confirmed.**
 - **Processing:** real photographs only, no generated imagery.
-  - `hero*`, `red-tables`, `group`: the website's flat colour overlay was reversed mathematically, and its caption text was removed by
+  - `red-tables`, `slide-red-tables`, `group`: the website's flat colour overlay was reversed mathematically, and its caption text was removed by
     combining several captures of the same photo in which the caption sits in different places. Only a few remaining pixels were retouched.
   - `individual`, `cubicle`, `sofa`, `reference`, `shelves*`: cropped, white balance, contrast and sharpness corrected.
     The browser edge and colour specks (`sofa`) were removed.
@@ -21,4 +21,4 @@
 - **HD versions:** exported at 2560x1440 (backdrops) and 2880x1152 (area banners). The sources are smaller, so detail was reconstructed with
   Real-ESRGAN (`realesr-general-x4v3`) and blended with a plain resize. Visible faces were left out of the reconstruction.
 - **Computer Area:** `computer*` shows the Reference desk photo supplied by the team; it replaced the earlier `with-pc` photo.
-- **Homepage slideshow:** `hero*` and `group-banner`, five photos at 3 seconds each (`src/components/home/HeroSlides.jsx`). `hero-portrait` shows a portrait painting whose plate reads "Tanoto".
+- **Homepage slideshow:** `slide-*`, five photos at 3 seconds each (`src/components/home/HeroSlides.jsx`). `slide-portrait` and `portrait-wall` come from the portrait photo supplied by the team.

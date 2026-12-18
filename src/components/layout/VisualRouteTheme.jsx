@@ -8,7 +8,7 @@ import { SEAT_PHOTOS, seatPhotoUrl } from '../../visuals/seatPhotos.js';
  * A null backdrop means "follow the selected seat area".
  */
 const SCENES = Object.freeze({
-  home: ['hero-2560.webp', 'sofa.webp'],
+  home: ['slide-red-tables.webp', 'sofa.webp'],
   find: ['shelves.webp', null],
   seat: ['individual.webp', null],
   rules: ['sofa.webp', 'shelves-full.webp'],

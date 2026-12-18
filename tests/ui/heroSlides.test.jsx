@@ -43,4 +43,25 @@ describe('Homepage photo slides', () => {
     wait(SLIDE_MS * 3);
     expect(currentIndex(container)).toBe(3);
   });
+
+  it('moves both ways with the arrows', () => {
+    const { container } = render(<HeroSlides />);
+    loadAll(container);
+    const strip = container.querySelector('.hero-slides');
+    fireEvent.click(screen.getByRole('button', { name: 'Previous photo' }));
+    expect(currentIndex(container)).toBe(4);
+    expect(strip.dataset.direction).toBe('back');
+    fireEvent.click(screen.getByRole('button', { name: 'Next photo' }));
+    expect(currentIndex(container)).toBe(0);
+    expect(strip.dataset.direction).toBe('next');
+  });
+
+  it('follows a swipe', () => {
+    const { container } = render(<HeroSlides />);
+    loadAll(container);
+    const strip = container.querySelector('.hero-slides');
+    fireEvent.touchStart(strip, { touches: [{ clientX: 300 }] });
+    fireEvent.touchEnd(strip, { changedTouches: [{ clientX: 120 }] });
+    expect(currentIndex(container)).toBe(1);
+  });
 });
