@@ -8,7 +8,7 @@ import { SEAT_PHOTOS, seatPhotoUrl } from '../../visuals/seatPhotos.js';
  * A null backdrop means "follow the selected seat area".
  */
 const SCENES = Object.freeze({
-  home: ['hero-1900.webp', 'sofa.webp'],
+  home: ['hero-2560.webp', 'sofa.webp'],
   find: ['shelves.webp', null],
   seat: ['individual.webp', null],
   rules: ['sofa.webp', 'shelves-full.webp'],
@@ -26,7 +26,7 @@ const SCENES = Object.freeze({
 });
 const DEFAULT_SCENE = ['sofa.webp', 'shelves-full.webp'];
 
-const visualUrl = (file) => `${import.meta.env.BASE_URL}images/library/${file}`;
+const visualUrl = (file) => `${import.meta.env.BASE_URL}images/hd/${file}`;
 
 /** Same selection rule as the Find a Seat page (?type= and ?area=), or the area of /seat/:seatId. */
 function selectedAreaId(page, detail, search) {
