@@ -22,9 +22,9 @@ export default function Home() {
       <section className="hero" aria-labelledby="hero-title">
         <div className="hero-media">
           <picture>
-            <source media="(max-width: 900px)" srcSet={img('visuals/individual-mobile.webp')} type="image/webp" />
-            <source srcSet={`${img('visuals/individual-1200.webp')} 1200w, ${img('visuals/individual-1900.webp')} 1900w`} sizes="100vw" type="image/webp" />
-            <img src={img('visuals/individual.jpg')} alt="Red individual study chairs and reading desks at Adam Kurniawan Library" fetchPriority="high" />
+            <source media="(max-width: 900px)" srcSet={img('visuals/hero-mobile.webp')} type="image/webp" />
+            <source srcSet={`${img('visuals/hero-1200.webp')} 1200w, ${img('visuals/hero-1900.webp')} 1920w`} sizes="100vw" type="image/webp" />
+            <img src={img('visuals/hero.jpg')} alt="Red individual study chairs and reading desks at Adam Kurniawan Library" fetchPriority="high" />
           </picture>
           <span className="hero-credit">Photo: Adam Kurniawan Library · <Link to="/about#photo">credit</Link></span>
         </div>
