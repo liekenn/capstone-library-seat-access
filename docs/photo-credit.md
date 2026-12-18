@@ -8,3 +8,13 @@
   also shows a portrait painting of a real person.
 - **Before public deployment:** obtain written permission from the library (including for the portrait), or replace the four image
   files with your own photo using the same file names. No code change is needed.
+
+# Background and preview photographs (`public/images/visuals/`)
+
+- **Source:** Adam Kurniawan Library official website (library.president.ac.id) and photos supplied by the team. **Permission status is the same as above: not confirmed.**
+- **Processing:** real photographs only, no generated imagery.
+  - `hero*`, `red-tables`, `group`: the website's flat colour overlay was reversed mathematically, and its caption text was removed by
+    combining several captures of the same photo in which the caption sits in different places. Only a few remaining pixels were retouched.
+  - `individual`, `with-pc`, `cubicle`, `sofa`, `reference`, `shelves*`: cropped, white balance, contrast and sharpness corrected.
+    The browser/banner edge, the monitor sticker (`with-pc`) and colour specks (`sofa`) were removed.
+- **Not changed:** people, furniture and permanent signs that are part of the rooms.

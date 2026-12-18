@@ -16,17 +16,17 @@
   color: var(--navy-900);
   text-decoration: none;
 }
-.pu-brand img { width: 34px; height: 36px; object-fit: contain; flex: none; }
+.pu-brand img { display: block; width: 34px; height: 36px; object-fit: contain; object-position: center; flex: none; }
 .pu-brand span { font-size: .70rem; font-weight: 800; line-height: 1.1; letter-spacing: .01em; max-width: 72px; }
 .pu-brand:hover { color: var(--navy-900); }
 @media (max-width: 1210px) { .pu-brand span { display: none; } }
 @media (max-width: 600px) { .site-header .container { gap: 9px; } .pu-brand { padding-left: 6px; } .pu-brand img { width: 28px; height: 30px; } }
 
 /* Keep existing homepage hero markup, headline, CTA and original dimensions. */
-.hero-media img { object-position: center 51%; }
+.hero-media img { object-position: center 42%; }
 .hero-media::after {
   background:
-    linear-gradient(90deg, rgba(8,20,40,.96), rgba(8,20,40,.87) 26%, rgba(8,20,40,.32) 47%, rgba(8,20,40,.07) 75%),
+    linear-gradient(90deg, rgba(8,20,40,.95), rgba(8,20,40,.84) 26%, rgba(8,20,40,.40) 45%, rgba(8,20,40,0) 68%),
     linear-gradient(0deg,rgba(8,20,40,.30),transparent 40%);
 }
 
@@ -45,21 +45,47 @@
 .area-tile .tile-icon { position: relative; }
 .area-tile:hover::before { filter: saturate(1.09); }
 
-/* Home journey gets a quiet library atmosphere, with legible opaque step cards. */
-.hero ~ .section.section-alt,
-#main > .section.section-alt {
-  background-image: linear-gradient(rgba(248,250,251,.93),rgba(248,250,251,.93)),
-    url('/capstone-library-seat-access/images/visuals/shelves.webp');
+/* Homepage sections: a different library photo each, calm behind the text and clear towards the margins. */
+.stat-strip + .section,
+#main > .section.section-alt,
+#main > .section-alt + .section {
+  --veil: 248,245,239;
+  background-image:
+    linear-gradient(180deg, rgb(var(--veil)), rgba(var(--veil),0) 120px),
+    linear-gradient(90deg,
+      rgba(var(--veil),.20), rgba(var(--veil),.62) calc(50% - 650px), rgba(var(--veil),.94) calc(50% - 570px),
+      rgba(var(--veil),.94) 52%, rgba(var(--veil),.72) calc(50% + 570px), rgba(var(--veil),.20)),
+    var(--section-photo);
   background-size: cover;
   background-position: center;
 }
+.stat-strip + .section { --section-photo: url('/images/visuals/sofa.webp'); }
+#main > .section.section-alt { --section-photo: url('/images/visuals/shelves-full.webp'); background-position: center, center, center 20%; }
+#main > .section-alt + .section { --section-photo: url('/images/visuals/group.webp'); }
 
-/* Every existing inner page keeps its original grid, forms, tables and status UI. */
-html[data-library-route]:not([data-library-route='home']) main {
-  background-image: linear-gradient(rgba(248,245,239,.91),rgba(248,245,239,.93)), var(--library-scene-photo);
-  background-position: center top;
+/* Inner pages: one viewport-sized photo that stays still while the page scrolls, so it is never stretched
+ * over a long page. The centre column is veiled for reading; the margins show the library. */
+html[data-library-route]:not([data-library-route='home']) body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(90deg,
+      rgba(248,245,239,.16), rgba(248,245,239,.50) calc(50% - 650px), rgba(248,245,239,.92) calc(50% - 570px),
+      rgba(248,245,239,.92) calc(50% + 570px), rgba(248,245,239,.50) calc(50% + 650px), rgba(248,245,239,.16)),
+    var(--library-backdrop-photo);
+  background-position: center;
   background-size: cover;
 }
+/* Soft paper glow keeps text that sits directly on the photo crisp. */
+.section-head,
+html[data-library-route] .page > section:not(.card) > :is(h2, p),
+html[data-library-route] .page .muted:not(.page-head *, .seat-hero *, .card *) {
+  text-shadow: 0 0 3px var(--paper), 0 0 8px var(--paper), 0 0 16px var(--paper);
+}
+.section-head .btn, .section-head .badge { text-shadow: none; }
 html[data-library-route]:not([data-library-route='home']) .page-head {
   position: relative;
   isolation: isolate;
@@ -69,7 +95,7 @@ html[data-library-route]:not([data-library-route='home']) .page-head {
   padding: 25px 28px;
   border-radius: var(--radius-lg);
   border: 1px solid rgba(17,39,66,.22);
-  background-image: linear-gradient(90deg,rgba(8,20,40,.95),rgba(12,36,61,.83) 50%,rgba(12,36,61,.20)), var(--library-scene-photo);
+  background-image: linear-gradient(90deg,rgba(8,20,40,.95),rgba(10,28,50,.84) 46%,rgba(12,36,61,.34) 74%,rgba(12,36,61,.04)), var(--library-scene-photo);
   background-size: cover;
   background-position: center 48%;
 }
@@ -105,8 +131,8 @@ html[data-library-route]:not([data-library-route='home']) .page-head .lead { col
   width: 100%;
   height: clamp(125px, 18vw, 205px);
   border-radius: 12px;
-  background-image: linear-gradient(90deg,rgba(8,20,40,.18),rgba(8,20,40,.04)),var(--seat-photo),var(--seat-photo-fallback);
-  background-position: center;
+  background-image: var(--seat-photo),var(--seat-photo-fallback);
+  background-position: var(--seat-photo-focus, center);
   background-size: cover;
   margin: 0 0 20px;
   transition: background-image .2s ease;
@@ -120,8 +146,8 @@ html[data-library-route]:not([data-library-route='home']) .page-head .lead { col
   overflow: hidden;
   border-radius: var(--radius-lg);
   min-height: 175px;
-  background-image: linear-gradient(90deg,rgba(8,20,40,.96),rgba(8,20,40,.76) 49%,rgba(8,20,40,.25)),var(--seat-photo),var(--seat-photo-fallback);
-  background-position: center;
+  background-image: linear-gradient(90deg,rgba(8,20,40,.96),rgba(8,20,40,.78) 46%,rgba(8,20,40,.06)),var(--seat-photo),var(--seat-photo-fallback);
+  background-position: var(--seat-photo-focus, center);
   background-size: cover;
 }
 .seat-hero[data-area] .eyebrow { color: #7ee4d4; }
@@ -130,14 +156,19 @@ html[data-library-route]:not([data-library-route='home']) .page-head .lead { col
 
 /* Keep background subdued around actual rules, form controls and tables. */
 .page .card, .page .table-wrap { box-shadow: var(--shadow-sm); }
-html[data-library-route='rules'] .page-head { background-position: center 34%; }
-html[data-library-route='check-in'] .page-head,
-html[data-library-route='report'] .page-head { background-position: center 45%; }
+html[data-library-route]:not([data-library-route='home']):is([data-library-route='rules'],[data-library-route='about']) .page-head { background-position: center 12%; }
+html[data-library-route]:not([data-library-route='home']):is([data-library-route='check-in'],[data-library-route='c'],[data-library-route='report'],[data-library-route='help']) .page-head { background-position: center 84%; }
 
 @media (max-width: 900px) {
   /* Original hero switches to vertical flow on small screens. */
   .hero-media::after { background: linear-gradient(0deg,rgba(8,20,40,.30),transparent 45%); }
-  html[data-library-route]:not([data-library-route='home']) .page-head { min-height: 140px; padding: 24px; }
+  html[data-library-route]:not([data-library-route='home']) .page-head {
+    min-height: 140px;
+    padding: 24px;
+    /* Text spans the full width here, so the shade stays stronger on the right. */
+    background-image: linear-gradient(100deg,rgba(8,20,40,.92),rgba(10,28,50,.72) 60%,rgba(12,36,61,.54)), var(--library-scene-photo);
+  }
+  .seat-hero[data-area] { background-image: linear-gradient(100deg,rgba(8,20,40,.92),rgba(8,20,40,.72) 60%,rgba(8,20,40,.54)),var(--seat-photo),var(--seat-photo-fallback); }
   .area-tile::before { height: 155px; }
   .area-card::before { height: 145px; }
 }
