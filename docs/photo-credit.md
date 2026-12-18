@@ -21,3 +21,4 @@
 - **HD versions:** exported at 2560x1440 (backdrops) and 2880x1152 (area banners). The sources are smaller, so detail was reconstructed with
   Real-ESRGAN (`realesr-general-x4v3`) and blended with a plain resize. Visible faces were left out of the reconstruction.
 - **Computer Area:** `computer*` shows the Reference desk photo supplied by the team; it replaced the earlier `with-pc` photo.
+- **Homepage slideshow:** `hero*` and `group-banner`, five photos at 3 seconds each (`src/components/home/HeroSlides.jsx`). `hero-portrait` shows a portrait painting whose plate reads "Tanoto".
