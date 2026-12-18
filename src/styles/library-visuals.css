@@ -27,10 +27,24 @@
 @media (max-width: 600px) { .site-header .container { gap: 9px; } .pu-brand { padding-left: 6px; } .pu-brand img { width: 28px; height: 30px; } }
 
 /* Homepage photos slide sideways behind the unchanged headline and buttons. */
-.hero-slides { position: absolute; inset: 0; overflow: hidden; }
-.hero-slide { position: absolute; inset: 0; transform: translateX(100%); visibility: hidden; }
-.hero-slide[data-state='current'] { transform: none; visibility: visible; transition: transform .8s var(--ease); }
-.hero-slide[data-state='previous'] { transform: translateX(-100%); visibility: hidden; transition: transform .8s var(--ease), visibility 0s .8s; }
+.hero-slides { position: absolute; inset: 0; overflow: hidden; --enter: 100%; --leave: -100%; touch-action: pan-y; }
+.hero-slides[data-direction='back'] { --enter: -100%; --leave: 100%; }
+.hero-slide { position: absolute; inset: 0; visibility: hidden; }
+.hero-slide[data-state='current'] { visibility: visible; }
+.hero-slides:has([data-state='previous']) .hero-slide[data-state='current'] { animation: hero-enter .8s var(--ease) both; }
+.hero-slide[data-state='previous'] { animation: hero-leave .8s var(--ease) both; }
+@keyframes hero-enter { from { transform: translateX(var(--enter)); } }
+@keyframes hero-leave { from { visibility: visible; } to { transform: translateX(var(--leave)); visibility: hidden; } }
+/* Frame has the same 5:2 shape as the photos, so they are shown whole. */
+@media (min-width: 901px) { .hero-media { height: clamp(460px, 40vw, 760px); } }
+.hero-arrow { position: absolute; top: calc(50% - 22px); z-index: 3; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 1px solid rgba(255,255,255,.45); border-radius: 999px; background: rgba(8,20,40,.55); color: #fff; cursor: pointer; transition: background .2s; }
+.hero-arrow:hover { background: rgba(8,20,40,.85); }
+.hero-arrow:focus-visible { outline: 2px solid var(--teal-400); outline-offset: 2px; }
+.hero-arrow svg { width: 22px; height: 22px; }
+.hero-arrow-back { left: 24px; }
+.hero-arrow-next { right: 24px; }
+/* No free margin beside the headline here: both arrows sit on the photo side. */
+@media (min-width: 901px) and (max-width: 1360px) { .hero-arrow-back { left: auto; right: 76px; } }
 .hero-dots { position: absolute; right: 24px; bottom: 72px; z-index: 3; display: flex; align-items: center; padding: 2px 6px; border-radius: 999px; background: rgba(8,20,40,.55); }
 .hero-dots button { display: grid; place-items: center; width: 24px; height: 24px; padding: 0; border: 0; background: none; color: #fff; cursor: pointer; }
 .hero-dots button:not(.hero-pause)::before { content: ''; width: 8px; height: 8px; border-radius: 999px; background: rgba(255,255,255,.6); transition: width .25s, background .25s; }
@@ -174,6 +188,9 @@ html[data-library-route]:not([data-library-route='home']):is([data-library-route
 html[data-library-route]:not([data-library-route='home']):is([data-library-route='check-in'],[data-library-route='c'],[data-library-route='report'],[data-library-route='help']) .page-head { background-position: center 84%; }
 
 @media (max-width: 900px) {
+  .hero-media { aspect-ratio: 4 / 3; max-height: none; }
+  .hero-arrow-back { left: 10px; }
+  .hero-arrow-next { right: 10px; }
   .hero-dots { right: auto; left: 10px; bottom: 8px; }
   /* Original hero switches to vertical flow on small screens. */
   .hero-media::after { background: linear-gradient(0deg,rgba(8,20,40,.30),transparent 45%); }
@@ -194,9 +211,4 @@ html[data-library-route]:not([data-library-route='home']):is([data-library-route
 }
 @media (prefers-reduced-motion: reduce) {
   .map-card::before, .area-tile::before { transition: none; }
-}
-@media (prefers-reduced-motion: reduce) {
-  /* Photos still change, but fade in place instead of sliding. */
-  .hero-slide, .hero-slide[data-state='previous'] { transform: none; opacity: 0; }
-  .hero-slide[data-state='current'] { opacity: 1; }
 }
